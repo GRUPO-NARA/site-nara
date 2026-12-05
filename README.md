@@ -4,7 +4,7 @@
 
 Site institucional do **NARA – Núcleo de Análise e Recursos Analíticos**, grupo de pesquisa do LEA (Engenharia da Computação, UEMA, São Luís – MA).
 
-O site tem uma página só, com estas seções: início, sobre, projetos, pesquisa, equipe e contato. **Membros, projetos, pesquisas e números do laboratório não ficam neste repositório.** Eles vêm do [handbook do NARA](https://github.com/GRUPO-NARA/nara-handbook), que é a fonte única desses dados.
+O site tem uma página só, com estas seções: início, parceiros, sobre, pilares, projetos, pesquisas, formação, equipe e contato. Todo o conteúdo (membros, projetos, pesquisas e dados do laboratório) fica **neste repositório**, em `app/dados/`.
 
 ## Sumário
 
@@ -15,7 +15,6 @@ O site tem uma página só, com estas seções: início, sobre, projetos, pesqui
 - [Estrutura de pastas](#estrutura-de-pastas)
 - [Componentes](#componentes)
 - [Animações](#animações)
-- [Variáveis de ambiente](#variáveis-de-ambiente)
 - [GitHub Actions](#github-actions)
 - [Deploy](#deploy)
 - [Como contribuir](#como-contribuir)
@@ -47,80 +46,49 @@ Outros comandos:
 | `npm run build` | Build de produção (também confere os tipos do TypeScript) |
 | `npm run start` | Sobe o build de produção |
 | `npm run lint` | ESLint |
-| `npm run dados:atualizar` | Atualiza a cópia local dos dados do handbook ([veja abaixo](#a-cópia-local-dados-fallbackjson)) |
 
-Não precisa de `.env` para rodar. Sem nenhuma variável, o site usa o handbook de produção.
+Não precisa de `.env` para rodar.
 
 ## De onde vêm os dados
 
-```text
-nara-handbook (data/*.yml)
-        │  build do MkDocs
-        ▼
-handbook.nucleonara.tech/api/site.json
-        │  fetch, com cache de 1 hora
-        ▼
-site-nara (app/lib/dados.ts → app/page.tsx → componentes)
-        │
-        └─ se o handbook não responder em 5 s → app/lib/dados-fallback.json
-```
+Os dados são arquivos TypeScript em `app/dados/`, importados por `app/lib/dados.ts`. Não há nenhuma busca externa: o site não depende de outro serviço para montar a página, e o build confere os tipos de todos os campos.
 
-- A página (`app/page.tsx`) chama `buscarDados()` de `app/lib/dados.ts`.
-- `buscarDados()` baixa `${HANDBOOK_URL}/api/site.json` e guarda em cache por **1 hora** (`revalidate`). Por isso, uma mudança no handbook aparece no site em até 1 hora, **sem novo deploy**.
-- Se o handbook estiver fora do ar, demorar mais de 5 segundos ou devolver um formato inesperado, o site usa a cópia local `app/lib/dados-fallback.json`. Assim o build e a página nunca quebram por causa do handbook. O aviso `[dados] usando cópia local` aparece no log do servidor.
+| Arquivo | Conteúdo |
+|---|---|
+| `app/dados/laboratorio.ts` | Sigla, nome, laboratório, instituição, curso, e-mail, links (GitHub, LinkedIn, Instagram, handbook) e estatísticas |
+| `app/dados/membros.ts` | Membros ativos, na ordem em que aparecem no site |
+| `app/dados/projetos.ts` | Projetos de software. `principal: true` coloca o projeto no rodapé |
+| `app/dados/pesquisas.ts` | Pesquisas, com `etapa` (barra de progresso), `resultados` (conquistas) e `resultados_texto` |
 
-### Formato do `site.json`
-
-Os tipos estão em `app/lib/dados.ts`:
-
-| Campo | Tipo | Conteúdo |
-|---|---|---|
-| `laboratorio` | `Laboratorio` | Sigla, nome, laboratório, instituição, curso, área, e-mail, links e estatísticas (análises realizadas, clientes atendidos, anos de experiência) |
-| `contadores` | `Contadores` | Membros ativos, membros em nivelamento, e projetos e pesquisas por situação (andamento, planejados, concluídos) |
-| `membros` | `Membro[]` | Membros **ativos**, com função, perfil, foto, enquadramento da foto, GitHub e nomes dos projetos |
-| `projetos` | `Trabalho[]` | Projetos: descrição, objetivo, metodologia, resultados, stack, equipe e imagem |
-| `pesquisas` | `Trabalho[]` | Pesquisas, no mesmo formato de card dos projetos |
-
-Projetos e pesquisas guardam os resultados de jeitos diferentes. Projetos usam `resultados` (texto). Pesquisas usam `resultados_texto`, porque nelas o campo `resultados` é uma lista. A função `textoResultados()` resolve isso para os componentes.
-
-### A cópia local (`dados-fallback.json`)
-
-É uma foto do `site.json` num certo momento. Ela só é usada quando o handbook falha, mas precisa estar recente. Para atualizar na mão:
-
-```bash
-npm run dados:atualizar
-```
-
-O script `scripts/atualizar-dados.mjs` baixa o `site.json` e grava por cima do arquivo. Toda segunda-feira o GitHub Actions faz isso sozinho e abre um PR se algo mudou ([veja abaixo](#github-actions)).
+Os tipos (`Laboratorio`, `Membro`, `Trabalho`) estão em `app/lib/dados.ts`. Em `Trabalho`, só `id`, `nome`, `status` e `descricao` são obrigatórios; o resto aparece no site quando preenchido.
 
 ## Como atualizar o conteúdo
 
 | Quero... | Onde mexer |
 |---|---|
-| Adicionar, editar ou tirar um membro | `data/membros.yml` no **handbook** (só membros com `status: ativo` aparecem no site) |
-| Adicionar ou editar um projeto | `data/projetos.yml` no **handbook** |
-| Adicionar ou editar uma pesquisa | `data/pesquisas.yml` no **handbook** |
-| Mudar e-mail, links ou estatísticas do laboratório | `data/laboratorio.yml` no **handbook** |
-| Mudar textos fixos (hero, "por que importa", contato) | Componente correspondente em `app/componentes/` **neste repositório** |
-| Mudar visual, cores ou layout | `app/componentes/` e `app/globals.css` **neste repositório** |
+| Adicionar, editar ou tirar um membro | `app/dados/membros.ts` |
+| Adicionar ou editar um projeto | `app/dados/projetos.ts` |
+| Adicionar ou editar uma pesquisa | `app/dados/pesquisas.ts` |
+| Mudar e-mail, links ou estatísticas do laboratório | `app/dados/laboratorio.ts` |
+| Mostrar o link "Código" de um repositório | `REPOSITORIOS_PUBLICOS` em `app/lib/catalogo.ts` (só repositórios públicos) |
+| Mudar minicursos e materiais de formação | `RECURSOS` em `app/lib/catalogo.ts` |
+| Mudar textos fixos (hero, pilares, parceiros, contato) | Componente correspondente em `app/componentes/` |
+| Mudar visual, cores ou layout | `app/componentes/` e `app/globals.css` |
+
+Toda mudança, inclusive de dados, vai para o ar com o merge na `main`.
 
 ### Fotos e imagens
 
-As imagens ficam **neste repositório**, em `public/`. O handbook só guarda o caminho delas, sem a barra inicial.
+As imagens ficam em `public/`. Nos arquivos de dados, o caminho vai sem a barra inicial.
 
-| Tipo | Pasta | Exemplo no handbook |
+| Tipo | Pasta | Exemplo |
 |---|---|---|
-| Foto de membro | `public/equipe/` | `foto: equipe/julio.jpeg` |
-| Imagem de projeto ou pesquisa | `public/projetos/` | `imagem: projetos/mapasocial.jpeg` |
+| Foto de membro | `public/equipe/` | `foto: "equipe/julio.jpeg"` |
+| Imagem de projeto ou pesquisa | `public/projetos/` | `imagem: "projetos/mapasocial.png"` |
+| Fotos do grupo | `public/vivencia/` | (usadas direto no hero e na equipe) |
 | Logos e ícones | `public/logo/` | (usados direto nos componentes) |
 
-Para adicionar um membro novo com foto:
-
-1. Neste repositório, coloque a foto em `public/equipe/nome.jpg` e abra um PR.
-2. No handbook, adicione o membro em `data/membros.yml` com `foto: equipe/nome.jpg`.
-3. Se o rosto ficar cortado no card, ajuste `posicao_foto` (CSS `object-position`, ex.: `"50% 30%"`).
-
-Faça o passo 1 antes do 2: se o handbook apontar para uma foto que ainda não está no site, a imagem do card fica quebrada até o deploy.
+Se o rosto de um membro ficar cortado no card, ajuste `posicao_foto` (CSS `object-position`, ex.: `"50% 30%"`). Para capturas de tela de projetos, use 1920 × 964 px; para logos ou ilustrações, marque `imagem_contida: true`.
 
 ## Estrutura de pastas
 
@@ -128,49 +96,58 @@ Faça o passo 1 antes do 2: se o handbook apontar para uma foto que ainda não e
 site-nara/
 ├── app/
 │   ├── layout.tsx              # HTML raiz, fontes, título e descrição da página
-│   ├── page.tsx                # a página única: busca os dados e monta as seções
+│   ├── page.tsx                # a página única: monta as seções com os dados
 │   ├── globals.css             # Tailwind, cores e classes das animações
 │   ├── componentes/            # uma seção do site por arquivo (veja abaixo)
+│   ├── dados/                  # conteúdo do site: laboratório, membros, projetos e pesquisas
 │   └── lib/
-│       ├── dados.ts            # busca no handbook, tipos e funções de apoio
-│       ├── dados-fallback.json # cópia local dos dados (usada se o handbook cair)
+│       ├── dados.ts            # tipos dos dados e funções de apoio
+│       ├── catalogo.ts         # status, etapas, repositórios públicos e materiais de formação
 │       └── estilo.ts           # atraso() para escalonar animações
 ├── public/
 │   ├── equipe/                 # fotos dos membros
 │   ├── projetos/               # imagens dos projetos e pesquisas
+│   ├── vivencia/               # fotos do dia a dia do grupo (hero e galeria da equipe)
 │   └── logo/                   # logo do NARA e ícones das redes
-├── scripts/
-│   └── atualizar-dados.mjs     # npm run dados:atualizar
-└── .github/workflows/          # CI e atualização automática dos dados
+└── .github/workflows/          # CI (lint e build)
 ```
 
 ## Componentes
 
 Todos ficam em `app/componentes/`, na ordem em que aparecem na página:
 
-| Componente | Âncora | O que mostra | Recebe dados do handbook? |
+| Componente | Âncora | O que mostra | Dados |
 |---|---|---|---|
-| `header.tsx` | — | Menu fixo, com links para as seções e menu mobile | Não |
-| `hero.tsx` | `#inicio` | Abertura com a logo e a chamada principal | Não |
-| `sobre.tsx` | `#sobre` | Ficha do laboratório e números (análises, clientes, anos, projetos) | Sim: `laboratorio`, `contadores` |
-| `importancia.tsx` | `#importancia` | Por que o trabalho do NARA importa | Não |
-| `projetos.tsx` | `#projetos` / `#pesquisa` | Cards de projetos ou pesquisas. É usado duas vezes na página | Sim: `projetos`, `pesquisas` |
-| `equipe.tsx` | `#equipe` | Foto da equipe (`public/equipe/equipe.jpeg`) e apresentação | Sim: nome, sigla, total de membros |
-| `membros.tsx` | `#membros` | Cards dos membros ativos | Sim: `membros` |
-| `contato.tsx` | `#contato` | E-mail, laboratório, curso e formulário de contato (enviado pelo Formspree) | Não (texto fixo no componente) |
-| `footer.tsx` | — | Rodapé com LinkedIn, GitHub e Instagram | Não |
+| `header.tsx` | — | Menu fixo, com destaque da seção atual e menu mobile | `laboratorio.links.github` |
+| `hero.tsx` | `#inicio` | Chamada principal, selo "Novo" com a pesquisa em andamento e mosaico de fotos | `laboratorio` |
+| `parceiros.tsx` | `#parceiros` | Faixa com as instituições parceiras | Lista fixa no componente |
+| `sobre.tsx` | `#sobre` | Texto institucional, ficha do laboratório e números | `laboratorio`, `projetos`, `pesquisas`, `membros` |
+| `importancia.tsx` | `#importancia` | Os quatro pilares do grupo | Texto fixo |
+| `projetos.tsx` | `#projetos`, `#todos-projetos` | Vitrine escura com as telas dos projetos + grade com filtro por situação | `app/dados/projetos.ts` |
+| `pesquisas.tsx` | `#pesquisas` | Pesquisas com etapa atual, conquistas, painel e código | `app/dados/pesquisas.ts` |
+| `formacao.tsx` | `#formacao` | Minicursos, template de pesquisa e handbook | `RECURSOS` em `app/lib/catalogo.ts` |
+| `equipe.tsx` | `#equipe` | Cards dos membros ativos e galeria contínua de fotos | `membros` |
+| `contato.tsx` | `#contato` | Chamada final e formulário (Formspree) | `laboratorio.email` |
+| `footer.tsx` | — | Links de projetos, seções, recursos e redes | `laboratorio.links`, projetos com `principal: true` |
+| `detalhes.tsx` | — | Painel (`<dialog>`) com todos os detalhes de um projeto ou pesquisa | — |
+| `ui.tsx` | — | Peças compartilhadas: `Container`, `Secao`, `CabecalhoSecao`, `Botao`, `Etiqueta`, `Status`, `Icone` | — |
 | `efeitos.tsx` | — | Não renderiza nada; liga as animações de rolagem | — |
 
-`projetos.tsx` recebe `id`, `rotulo`, `titulo`, `subtitulo` e `itens`. Para pôr os cards num fundo branco, passe `fundoBranco`. É assim que a mesma seção vira "Projetos" e "Pesquisa" em `page.tsx`.
+### Sistema de design
+
+Inspirado em [dub.co/about](https://dub.co/about) (base clara, títulos grandes com um trecho em cinza, grades com linhas finas e células numeradas, mosaico de fotos) e em [cal.com](https://cal.com/pt-BR) (selo "Novo", vitrine de produto em moldura escura).
+
+- Cores neutras (`neutral-*`); o âmbar do NARA (`marca`, `marca-escura`, `marca-clara`, definidos em `app/globals.css`) só aparece em detalhes: status em andamento, numeração, conquistas.
+- Toda seção usa `<Secao>` + `<Container>` + `<CabecalhoSecao>`. Para uma seção nova, comece por essas peças em vez de copiar classes.
+- Cantos `rounded-xl`/`rounded-2xl`, bordas `neutral-200`, botões `rounded-lg` (`<Botao variante="primario | secundario | fantasma | claro">`).
 
 Funções de apoio em `app/lib/dados.ts`:
 
 | Função | Para que serve |
 |---|---|
-| `buscarDados()` | Busca o `site.json` (ou usa a cópia local) |
-| `caminhoImagem(caminho)` | Acrescenta a `/` inicial nos caminhos que vêm do handbook |
+| `dados` | Todos os dados do site, já tipados |
+| `caminhoImagem(caminho)` | Acrescenta a `/` inicial nos caminhos de imagem dos dados |
 | `textoResultados(item)` | Devolve o texto de resultados, seja projeto ou pesquisa |
-| `resumoProjetos(contadores)` | Monta "2 ativos · 1 planejado", só com as partes que existem |
 
 ## Animações
 
@@ -185,24 +162,11 @@ Para escalonar itens em sequência, use `style={atraso(120)}`, de `app/lib/estil
 
 As animações só ligam quando o script adiciona a classe `.anima` no `<html>`. Por isso, sem JavaScript ou com "reduzir movimento" ligado no sistema, todo o conteúdo aparece pronto.
 
-## Variáveis de ambiente
-
-| Variável | Para que serve | Padrão |
-|---|---|---|
-| `HANDBOOK_URL` | Endereço do handbook de onde vêm os dados, sem barra no final. Útil para testar com um handbook local (`http://localhost:8000`) | `https://handbook.nucleonara.tech` |
-
-Vale tanto para o site quanto para o `npm run dados:atualizar`.
-
 ## GitHub Actions
 
 | Workflow | Quando roda | O que faz |
 |---|---|---|
 | **CI** (`ci.yml`) | Todo pull request e todo push na `main` e na `develop` | `npm ci`, lint e build (o build também confere os tipos) |
-| **Atualizar dados do handbook** (`atualizar-dados.yml`) | Toda segunda às 08h17 (Brasília), ou na mão pela aba Actions | Roda `npm run dados:atualizar` e, se a cópia local mudou, abre (ou atualiza) um PR na branch `chore/atualizar-dados-handbook` |
-
-Para o segundo workflow conseguir abrir PRs, a opção **Settings → Actions → General → "Allow GitHub Actions to create and approve pull requests"** precisa estar marcada.
-
-O PR aberto pelo bot não dispara o CI sozinho, por uma limitação do GitHub. Para rodar o CI nele, feche e reabra o PR.
 
 ### Formulário de contato
 
@@ -212,10 +176,7 @@ O formulário da seção de contato envia as mensagens pelo [Formspree](https://
 
 O site roda na VPS do laboratório, gerenciada pelo **Coolify**. Cada push na `main` faz um redeploy automático. Detalhes da infraestrutura estão no handbook, em *Laboratório → Infraestrutura*.
 
-Lembre que:
-
-- mudanças em **dados** (membros, projetos, pesquisas) não precisam de deploy: aparecem em até 1 hora, depois do deploy do handbook;
-- mudanças em **código, textos fixos ou imagens** precisam de merge na `main`.
+Qualquer mudança (dados, textos, imagens ou código) entra no ar depois do merge na `main`.
 
 ## Como contribuir
 

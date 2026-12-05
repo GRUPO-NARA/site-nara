@@ -1,57 +1,52 @@
 import { atraso } from "../lib/estilo"
+import { CabecalhoSecao, Container, Secao } from "./ui"
 
-export default function Importancia(){
-    
-    type formatoDasInfos = {
-        numeracao: string;
-        titulo: string;
-        informacao: string;
-    }
+const PILARES = [
+    {
+        titulo: "Impacto regional",
+        texto: "Nossos projetos partem de problemas concretos do Maranhão e entregam ferramentas para instituições locais e para a população.",
+    },
+    {
+        titulo: "Dados abertos e reprodutíveis",
+        texto: "Usamos bases públicas, documentamos cada transformação e publicamos código e metodologia para que qualquer pessoa refaça a análise.",
+    },
+    {
+        titulo: "Formação na prática",
+        texto: "Estudantes aprendem trabalhando em projetos reais, com revisão de código, nivelamento por área e referência técnica em cada uma.",
+    },
+    {
+        titulo: "Ponte academia–sociedade",
+        texto: "Levamos a pesquisa da universidade para órgãos públicos, empresas e eventos científicos, e trazemos de volta demandas reais.",
+    },
+]
 
-    const informacoes: Record<string, formatoDasInfos> = {
-        "Quadrado 1": {
-            numeracao: "01",
-            titulo: "Formação técnica avançada",
-            informacao: "Capacitamos estudantes com ferramentas, metodologias e experiências práticas em análise de dados e desenvolvimento de sistemas especializados."
-        },
-        "Quadrado 2": {
-            numeracao: "02",
-            titulo: "Impacto regional",
-            informacao: "Nossos projetos endereçam problemas concretos do Maranhão, gerando soluções que beneficiam instituições locais e a comunidade."
-        },
-        "Quadrado 3": {
-            numeracao: "03",
-            titulo: "Ponte academia-mercado",
-            informacao: "Conectamos pesquisa acadêmica com demandas reais, preparando profissionais para os desafios o setor de tecnologia e dados.  "
-        },
-        "Quadrado 4": {
-            numeracao: "04",
-            titulo: "Produção científica",
-            informacao: "Contribuímos com artigos, relatórios e ferramentas de código aberto que expandem o conhecimento na área e ciência de dados aplicada."
-        }
-    }
+/** Pilares do grupo, em grade com linhas finas e células numeradas. */
+export default function Importancia() {
+    return (
+        <Secao id="importancia" tom="cinza">
+            <Container>
+                <CabecalhoSecao
+                    centralizado
+                    rotulo="O que nos guia"
+                    titulo="Por que dados importam"
+                    descricao="Transformar dados brutos em conhecimento que gera ação é uma competência estratégica. É para isso que o NARA existe."
+                />
 
-    return(
-        <main id= "importancia" className="flex justify-center bg-white py-20 font-sans">
-            <section className="gap-20 md:gap-50 justify-center items-center max-w-6xl p-4">
-                <article data-revelar className="flex flex-col items-center text-center gap-7 text-gray-900">
-                    <p className="font-bold text-[#ffa928] text-sm py-2 md:py-0">/ IMPORTÂNCIA</p>
-                    <h1 className="text-6xl md:text-6xl text-gray-900 font-sans font-bold"> Por que dados importam</h1>
-                    <p className= "text-gray-700 text-lg"> Na era da informação, transformar dados brutos em conhecimento acionável é uma competência estratégica. O NARA forma engenheiros preparados para essa demanda. </p>
-                </article >
-
-                <article className="mt-16">
-                    <section className="grid grid-cols-1 gap-4 text-left sm:grid-cols-2 md:grid-cols-4">
-                        {Object.entries(informacoes).map(([chave, info], i) => (
-                            <div key={chave} data-revelar style={atraso(i * 120)} className="group flex flex-col items-left gap-4 border border-b-2 border-b-[#ffa928] border-gray-200 rounded-sm bg-white p-6 mx-1 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#ffa928] hover:shadow-[0_18px_36px_-20px_rgba(255,169,40,0.85)]">
-                                <p className="origin-bottom-left text-xs font-bold text-[#ffa928] transition-transform duration-300 group-hover:scale-[2.2]">{info.numeracao}</p>
-                                <h2 className="text-xl font-bold text-gray-900"> {info.titulo}</h2>
-                                <p className="text-sm leading-relaxed text-gray-500"> {info.informacao}</p>
-                            </div>
-                        ))}
-                    </section>
-                </article>
-            </section>
-        </main>
+                <div className="mt-14 grid grid-cols-1 overflow-hidden rounded-2xl border border-neutral-200 bg-white sm:grid-cols-2">
+                    {PILARES.map((pilar, i) => (
+                        <div
+                            key={pilar.titulo}
+                            data-revelar
+                            style={atraso((i % 2) * 100)}
+                            className="flex flex-col gap-3 border-neutral-200 p-8 sm:p-10 [&:not(:last-child)]:border-b sm:[&:nth-child(odd)]:border-r sm:[&:nth-child(3)]:border-b-0"
+                        >
+                            <span className="font-mono text-xs text-marca-escura">{String(i + 1).padStart(2, "0")}</span>
+                            <h3 className="text-xl font-semibold tracking-tight text-neutral-950">{pilar.titulo}</h3>
+                            <p className="leading-relaxed text-neutral-600">{pilar.texto}</p>
+                        </div>
+                    ))}
+                </div>
+            </Container>
+        </Secao>
     )
 }

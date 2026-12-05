@@ -1,19 +1,57 @@
 @import "tailwindcss";
 @plugin "tailwindcss-animate";
 
+/*
+ * Sistema de design do NARA
+ *
+ * - Base neutra (preto, branco e cinzas) e o âmbar do NARA só como destaque:
+ *   pontos de status, sublinhados e pequenos detalhes. Nunca em blocos grandes.
+ * - Títulos grandes, com tracking apertado; um trecho do título pode ficar em cinza
+ *   (text-neutral-400) para criar hierarquia sem mudar de cor.
+ * - Bordas finas (neutral-200), cantos rounded-xl/2xl, sombras quase invisíveis.
+ * - Componentes reutilizáveis ficam em app/componentes/ui.tsx.
+ */
+@theme {
+  --color-marca: #ffa928;
+  --color-marca-escura: #c97a06;
+  --color-marca-clara: #fff4e0;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
 html {
   scroll-behavior: smooth;
   /* altura do header fixo, para as âncoras pararem logo abaixo dele */
-  scroll-padding-top: 4rem;
+  scroll-padding-top: 4.5rem;
+}
+
+body {
+  @apply bg-white text-neutral-900;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-marca) 35%, transparent);
+}
+
+/* Grade de pontos de fundo (hero e seções escuras) */
+.fundo-pontos {
+  background-image: radial-gradient(circle at 1px 1px, rgb(0 0 0 / 0.08) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+.fundo-pontos-escuro {
+  background-image: radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.09) 1px, transparent 0);
+  background-size: 22px 22px;
 }
 
 /* ---------- Revelar ao rolar (ativado por app/componentes/efeitos.tsx) ---------- */
 .anima [data-revelar] {
   opacity: 0;
-  transform: translateY(28px);
+  transform: translateY(16px);
   transition:
-    opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
-    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+    opacity 0.6s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
   transition-delay: var(--atraso, 0ms);
 }
 
@@ -22,37 +60,19 @@ html {
   transform: none;
 }
 
-/* ---------- Entrada do hero ---------- */
-@keyframes hero-subir {
-  from {
-    opacity: 0;
-    transform: translateY(40px);
-  }
+/* ---------- Galeria contínua (equipe) ---------- */
+@keyframes deslizar {
   to {
-    opacity: 1;
-    transform: none;
+    transform: translateX(-50%);
   }
 }
 
-@keyframes hero-letra {
-  0%,
-  100% {
-    color: #ffa928;
-  }
-  50% {
-    color: #e99820;
-    text-shadow: 0 0 28px rgba(255, 169, 40, 0.45);
-  }
+.trilha-deslizante {
+  animation: deslizar 60s linear infinite;
 }
 
-.hero-linha {
-  animation: hero-subir 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  animation-delay: var(--atraso, 0ms);
-}
-
-.hero-inicial {
-  animation: hero-letra 4s ease-in-out infinite;
-  animation-delay: var(--atraso, 0ms);
+.trilha-deslizante:hover {
+  animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -60,8 +80,7 @@ html {
     scroll-behavior: auto;
   }
 
-  .hero-linha,
-  .hero-inicial {
+  .trilha-deslizante {
     animation: none;
   }
 }

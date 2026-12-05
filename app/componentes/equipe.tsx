@@ -1,34 +1,102 @@
-type Props = {
-    nome: string
-    sigla: string
-    totalMembros: number
+import Image from "next/image"
+import { caminhoImagem, type Membro } from "../lib/dados"
+import { atraso } from "../lib/estilo"
+import { CabecalhoSecao, Container, Icone, Secao } from "./ui"
+
+const AREAS: Record<string, string> = {
+    coordenacao: "Coordenação e Arquitetura",
+    pesquisa: "Pesquisa e Análise",
+    backend: "Back-end",
+    frontend: "Front-end",
+    fullstack: "Full-stack",
+    "machine-learning": "Aprendizado de Máquina",
+    "engenharia-de-dados": "Engenharia de Dados",
+    "infra-seguranca": "Infraestrutura e Segurança",
 }
 
-export default function Equipe({ nome, sigla, totalMembros }: Props){
-    return(
-        <main id="equipe" className="flex justify-center bg-white py-20 font-sans">
-            <section className="flex flex-col gap-16 max-w-6xl w-full p-4">
-                <article data-revelar className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-20 items-end">
-                    <div className="flex flex-col gap-3 text-gray-900">
-                        <p className="font-bold text-[#ffa928] text-sm py-2 md:py-0">/ EQUIPE</p>
-                        <h1 className="text-5xl md:text-5xl font-bold">Quem somos</h1>
-                    </div>
-                    <p className="text-gray-500 text-base leading-6 md:pb-1">Discentes do curso de Engenharia da Computação da UEMA, unidos pela paixão por dados e tecnologia.</p>
-                </article>
+const GALERIA = [
+    { src: "/equipe/equipe.jpeg", alt: "Equipe do NARA reunida" },
+    { src: "/vivencia/primeira_foto_sala.jpeg", alt: "Primeira foto do grupo na sala do LEA" },
+    { src: "/vivencia/cafe_nara.jpeg", alt: "Café de integração do NARA" },
+    { src: "/vivencia/corrida_na_uema.jpeg", alt: "Membros do NARA na corrida da UEMA" },
+    { src: "/vivencia/primeiro_natal.jpeg", alt: "Confraternização de fim de ano do NARA" },
+]
 
-                <article data-revelar className="group relative h-[360px] md:h-[520px] rounded-lg overflow-hidden">
-                    <img src="/equipe/equipe.jpeg" className="w-full h-full object-cover transition-transform duration-[1500ms] ease-out group-hover:scale-105" alt="Equipe reunida em torno de um computador" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent"></div>
+function urlGithub(usuario: string) {
+    return usuario.startsWith("http") ? usuario : `https://github.com/${usuario}`
+}
 
-                    <section className="absolute inset-x-0 bottom-0 flex flex-col gap-5 md:flex-row md:justify-between md:items-end p-6 md:p-10 text-white">
-                        <div className="flex flex-col gap-2">
-                            <p className="text-xs font-bold tracking-[0.16em]">{sigla} · LEA · UEMA</p>
-                            <h2 className="text-xl md:text-2xl font-bold">{nome}</h2>
-                        </div>
-                        <a href="#membros" className="bg-[#ffa928] px-5 py-3 rounded text-sm font-bold w-fit whitespace-nowrap shadow-[0_10px_24px_-10px_rgba(255,169,40,0.9)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#e99820]">{totalMembros} pesquisadores</a>
-                    </section>
-                </article>
-            </section>
-        </main>
+export default function Equipe({ sigla, membros }: { sigla: string; membros: Membro[] }) {
+    const trilha = [...GALERIA, ...GALERIA]
+
+    return (
+        <Secao id="equipe" tom="cinza" className="overflow-hidden">
+            <Container>
+                <CabecalhoSecao
+                    numero="05"
+                    rotulo="Equipe"
+                    titulo={`Construir no ${sigla} é aprender em conjunto.`}
+                    complemento={`${membros.length} discentes de Engenharia da Computação.`}
+                    descricao="Cada pessoa tem uma área principal de especialidade e trabalha em squads com colegas de outras áreas, com revisão e apoio de uma referência técnica."
+                />
+
+                <ul className="mt-14 grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3 lg:grid-cols-4">
+                    {membros.map((m, i) => {
+                        const foto = caminhoImagem(m.foto)
+                        const area = m.area ? AREAS[m.area] ?? m.area : null
+                        return (
+                            <li key={m.id} data-revelar style={atraso((i % 4) * 70)} className="group flex flex-col gap-3">
+                                <div className="relative aspect-square overflow-hidden rounded-2xl border border-neutral-200 bg-neutral-100">
+                                    {foto ? (
+                                        <Image
+                                            src={foto}
+                                            alt={`Foto de ${m.nome}`}
+                                            fill
+                                            sizes="(min-width: 1024px) 270px, (min-width: 640px) 33vw, 50vw"
+                                            style={{ objectPosition: m.posicao_foto ?? "50% 30%" }}
+                                            className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                                        />
+                                    ) : (
+                                        <div className="flex h-full items-center justify-center text-3xl font-semibold text-neutral-300">
+                                            {m.nome.split(" ").map((p) => p[0]).slice(0, 2).join("")}
+                                        </div>
+                                    )}
+                                </div>
+                                <div className="flex items-start justify-between gap-2">
+                                    <div className="flex min-w-0 flex-col gap-0.5">
+                                        <h3 className="text-balance font-semibold leading-snug tracking-tight text-neutral-950">{m.nome}</h3>
+                                        {m.funcao && <p className="text-sm text-neutral-600">{m.funcao}</p>}
+                                        {area && <p className="text-xs text-neutral-400">{area}</p>}
+                                    </div>
+                                    <div className="flex shrink-0 gap-0.5">
+                                        {m.github && (
+                                            <a href={urlGithub(m.github)} target="_blank" rel="noreferrer" aria-label={`GitHub de ${m.nome}`} className="flex h-7 w-7 items-center justify-center rounded-md text-neutral-400 transition-colors hover:bg-neutral-200/60 hover:text-neutral-950">
+                                                <Icone nome="github" />
+                                            </a>
+                                        )}
+                                        {m.linkedin && (
+                                            <a href={m.linkedin} target="_blank" rel="noreferrer" aria-label={`LinkedIn de ${m.nome}`} className="flex h-7 w-7 items-center justify-center rounded-md text-neutral-400 transition-colors hover:bg-neutral-200/60 hover:text-neutral-950">
+                                                <Icone nome="linkedin" />
+                                            </a>
+                                        )}
+                                    </div>
+                                </div>
+                            </li>
+                        )
+                    })}
+                </ul>
+            </Container>
+
+            {/* Galeria contínua de momentos do grupo */}
+            <div aria-label="Momentos do grupo" role="region" className="relative mt-20 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
+                <ul className="trilha-deslizante flex w-max gap-4">
+                    {trilha.map((foto, i) => (
+                        <li key={`${foto.src}-${i}`} aria-hidden={i >= GALERIA.length} className="relative h-56 w-80 shrink-0 overflow-hidden rounded-2xl bg-neutral-200 sm:h-64 sm:w-96">
+                            <Image src={foto.src} alt={i >= GALERIA.length ? "" : foto.alt} fill sizes="384px" className="object-cover" />
+                        </li>
+                    ))}
+                </ul>
+            </div>
+        </Secao>
     )
 }

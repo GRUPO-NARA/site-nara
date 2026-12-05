@@ -1,23 +1,29 @@
 /**
- * Dados do site, lidos do handbook do NARA (fonte única de verdade).
+ * Dados do site. Ficam neste repositório, em app/dados/:
  *
- * - Em produção, busca `${HANDBOOK_URL}/api/site.json` e guarda em cache por 1 hora.
- *   Uma mudança no handbook aparece no site em até 1 hora, sem novo deploy.
- * - Se o handbook estiver fora do ar, usa a cópia local `dados-fallback.json`,
- *   para o build e a página nunca quebrarem. Atualize a cópia com `npm run dados:atualizar`.
+ * - laboratorio.ts  nome, vínculos, e-mail, links e estatísticas
+ * - membros.ts      membros ativos
+ * - projetos.ts     projetos de software
+ * - pesquisas.ts    pesquisas
+ *
+ * Para mudar o conteúdo, edite esses arquivos e abra um PR. O TypeScript confere
+ * os campos no build, então um campo com nome errado quebra o CI em vez do site.
  */
 
-import fallback from "./dados-fallback.json"
-
-const HANDBOOK_URL = process.env.HANDBOOK_URL ?? "https://handbook.nucleonara.tech"
-const REVALIDAR_SEGUNDOS = 60 * 60
+import { laboratorio } from "../dados/laboratorio"
+import { membros } from "../dados/membros"
+import { projetos } from "../dados/projetos"
+import { pesquisas } from "../dados/pesquisas"
 
 export type Laboratorio = {
     sigla: string
     nome: string
+    slogan?: string
     laboratorio: string
     instituicao: string
     curso: string
+    cidade?: string
+    fundacao?: number
     area_principal: string
     email: string
     links: Record<string, string>
@@ -32,75 +38,63 @@ export type Membro = {
     id: string
     nome: string
     funcao: string | null
-    perfil: string | null
-    foto: string | null
-    posicao_foto: string | null
+    perfil?: string | null
+    area?: string | null
+    /** Usuário do GitHub (sem a URL) */
     github: string | null
-    projetos_nomes: string[]
+    linkedin?: string | null
+    /** Caminho dentro de public/, ex.: equipe/nome.jpg */
+    foto: string | null
+    /** CSS object-position, ex.: "50% 30%" */
+    posicao_foto?: string | null
 }
 
-/** Projetos e pesquisas têm o mesmo formato de card no site. */
+/** Projetos e pesquisas têm o mesmo formato. Só id, nome, status e descricao são obrigatórios. */
 export type Trabalho = {
     id: string
     nome: string
-    categoria: string | null
     status: string
-    destaque: string | null
     descricao: string
-    objetivo: string | null
-    metodologia: string | null
-    /** Projetos usam `resultados`; pesquisas usam `resultados_texto` (o campo `resultados` delas é uma lista). */
+    categoria?: string | null
+    destaque?: string | null
+    objetivo?: string | null
+    metodologia?: string | null
+    /** Projetos: texto. Pesquisas: lista de conquistas (prêmios, artigos, apresentações). */
     resultados?: string | string[] | null
+    /** Pesquisas: resumo dos achados */
     resultados_texto?: string | null
-    vinculo: string | null
-    stack: string[]
-    equipe: string[]
-    imagem: string | null
-    imagem_contida: boolean
-}
-
-export type Contadores = {
-    membros_ativos: number
-    em_nivelamento: number
-    projetos_andamento: number
-    projetos_planejados: number
-    projetos_concluidos: number
-    pesquisas_andamento: number
-    pesquisas_planejadas: number
-    pesquisas_concluidas: number
+    vinculo?: string | null
+    parceiro?: string | null
+    financiamento?: string | null
+    inicio?: number | null
+    /** Pesquisas: etapa atual (revisao, coleta, tratamento, analise, escrita, submissao, publicada) */
+    etapa?: string | null
+    periodo?: string | null
+    fontes?: string[]
+    stack?: string[]
+    equipe?: string[]
+    /** Nome do repositório em GRUPO-NARA (só é exibido se for público) */
+    repositorio?: string | null
+    url?: string | null
+    /** Caminho dentro de public/, ex.: projetos/nome.png */
+    imagem?: string | null
+    /** true para imagens que precisam de margem em volta (logos, ilustrações) */
+    imagem_contida?: boolean
+    /** Projetos principais aparecem no rodapé */
+    principal?: boolean
 }
 
 export type DadosSite = {
     laboratorio: Laboratorio
-    contadores: Contadores
     membros: Membro[]
     projetos: Trabalho[]
     pesquisas: Trabalho[]
 }
 
-function valido(dados: unknown): dados is DadosSite {
-    const d = dados as DadosSite
-    return Boolean(d?.laboratorio?.nome && Array.isArray(d.membros) && Array.isArray(d.projetos) && Array.isArray(d.pesquisas))
-}
+export const dados: DadosSite = { laboratorio, membros, projetos, pesquisas }
 
-export async function buscarDados(): Promise<DadosSite> {
-    try {
-        const resposta = await fetch(`${HANDBOOK_URL}/api/site.json`, {
-            next: { revalidate: REVALIDAR_SEGUNDOS },
-            signal: AbortSignal.timeout(5000),
-        })
-        if (!resposta.ok) throw new Error(`HTTP ${resposta.status}`)
-        const dados = await resposta.json()
-        if (!valido(dados)) throw new Error("formato inesperado")
-        return dados
-    } catch (erro) {
-        console.warn(`[dados] usando cópia local; handbook indisponível (${(erro as Error).message})`)
-        return fallback as DadosSite
-    }
-}
-
-/** Caminho de imagem da pasta public/ (o handbook guarda sem a barra inicial). */
-export function caminhoImagem(caminho: string | null): string | null {
+/** Caminho de imagem da pasta public/ (aceita com ou sem a barra inicial). */
+export function caminhoImagem(caminho?: string | null): string | null {
     if (!caminho) return null
     return caminho.startsWith("/") ? caminho : `/${caminho}`
 }
@@ -109,17 +103,4 @@ export function caminhoImagem(caminho: string | null): string | null {
 export function textoResultados(item: Trabalho): string | null {
     if (item.resultados_texto) return item.resultados_texto
     return typeof item.resultados === "string" ? item.resultados : null
-}
-
-/** "2 ativos · 1 planejado" — só com as partes que existem. */
-export function resumoProjetos(c: Contadores): string {
-    const partes = [
-        [c.projetos_andamento, "ativo", "ativos"],
-        [c.projetos_concluidos, "concluído", "concluídos"],
-        [c.projetos_planejados, "planejado", "planejados"],
-    ] as const
-    return partes
-        .filter(([n]) => n > 0)
-        .map(([n, singular, plural]) => `${n} ${n === 1 ? singular : plural}`)
-        .join(" · ")
 }

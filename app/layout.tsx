@@ -13,8 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "NARA",
-  description: "NARA - Núcleo de Análise e Recursos Analíticos",
+  title: "NARA · Núcleo de Análise e Recursos Analíticos",
+  description:
+    "Grupo de pesquisa aplicada em ciência de dados e engenharia de software do LEA · UEMA. Projetos, pesquisas e materiais abertos sobre o Maranhão.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -23,7 +24,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="pt-BR"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full font-sans">{children}</body>
     </html>
   );
 }

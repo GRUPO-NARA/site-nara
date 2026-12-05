@@ -40,8 +40,6 @@ jobs:
       - name: Lint
         run: npm run lint
 
-      # O build também confere os tipos do TypeScript.
-      # O build busca os dados no handbook. Se ele estiver fora do ar,
-      # usa a cópia local (app/lib/dados-fallback.json), então não quebra.
+      # O build também confere os tipos do TypeScript, inclusive os dados em app/dados/.
       - name: Build
         run: npm run build
