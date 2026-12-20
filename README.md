@@ -174,9 +174,34 @@ O formulário da seção de contato envia as mensagens pelo [Formspree](https://
 
 ## Deploy
 
-O site roda na VPS do laboratório, gerenciada pelo **Coolify**. Cada push na `main` faz um redeploy automático. Detalhes da infraestrutura estão no handbook, em *Laboratório → Infraestrutura*.
+O site roda na VPS do laboratório, gerenciada pelo **Coolify**, a partir do `Dockerfile` da raiz. Cada push na `main` faz um redeploy automático, e qualquer mudança (dados, textos, imagens ou código) entra no ar depois do merge.
 
-Qualquer mudança (dados, textos, imagens ou código) entra no ar depois do merge na `main`.
+### Configuração no Coolify
+
+| Campo | Valor |
+|---|---|
+| Build Pack | `Dockerfile` |
+| Dockerfile Location | `/Dockerfile` |
+| Ports Exposes | `3000` |
+| Health Check | Deixe o Coolify usar o `HEALTHCHECK` do Dockerfile (ou configure: caminho `/api/health`, porta `3000`) |
+| Variáveis de ambiente | Nenhuma obrigatória |
+
+### Como a imagem funciona
+
+- **Três estágios:** instala as dependências (`npm ci`), faz o build e copia para uma imagem final só o servidor standalone do Next.js (`output: "standalone"` em `next.config.ts`), `public/` e `.next/static`.
+- **Usuário sem privilégios:** o servidor roda como `nextjs` (uid 1001), não como root.
+- **Health check:** a cada 30 s o Docker chama `GET /api/health` (`app/api/health/route.ts`), que responde `{"status":"ok"}`. Depois de 3 falhas seguidas o container fica `unhealthy`. Num deploy, o Coolify só troca o container antigo pelo novo quando o novo fica saudável, então um build quebrado não derruba o site.
+- **Fontes:** o build baixa Geist do Google Fonts (`next/font`), então precisa de internet no momento do build.
+
+Para testar a imagem localmente:
+
+```bash
+docker build -t site-nara .
+```
+
+```bash
+docker run --rm -p 3000:3000 site-nara
+```
 
 ## Como contribuir
 

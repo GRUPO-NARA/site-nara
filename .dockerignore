@@ -1,0 +1,23 @@
+# Arquivos que não entram no contexto do build Docker
+
+node_modules
+.next
+out
+build
+coverage
+
+.git
+.github
+.claude
+.vscode
+.idea
+
+Dockerfile
+.dockerignore
+README.md
+
+.env*
+*.pem
+*.log
+*.tsbuildinfo
+.DS_Store
