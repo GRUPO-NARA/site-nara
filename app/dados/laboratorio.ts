@@ -1,6 +1,6 @@
 import type { Laboratorio } from "../lib/dados"
 
-/** Dados gerais da NARA: nome, vínculos, e-mail, links e estatísticas. */
+/** Dados gerais do NARA: nome, vínculos, e-mail, links e estatísticas. */
 export const laboratorio: Laboratorio = {
     sigla: "NARA",
     nome: "Núcleo de Análise e Recursos Analíticos",

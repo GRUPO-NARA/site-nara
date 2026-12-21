@@ -4,7 +4,7 @@ import { dados } from "../lib/dados"
 
 export const metadata: Metadata = {
     title: "Política de privacidade · NARA",
-    description: "Quais dados a NARA coleta no site, para que usa, com quem compartilha e como exercer seus direitos pela LGPD.",
+    description: "Quais dados o NARA coleta no site, para que usa, com quem compartilha e como exercer seus direitos pela LGPD.",
     alternates: { canonical: "/privacidade" },
 }
 
@@ -14,13 +14,13 @@ export default function Privacidade() {
     return (
         <PaginaInstitucional titulo="Política de" destaque="privacidade" atualizado="21 de dezembro de 2026">
             <p>
-                Esta política explica como a {laboratorio.sigla}, {laboratorio.nome}, trata dados pessoais neste site,
+                Esta política explica como o {laboratorio.sigla}, {laboratorio.nome}, trata dados pessoais neste site,
                 de acordo com a Lei Geral de Proteção de Dados (LGPD, Lei nº 13.709/2018).
             </p>
 
             <h2>Quem é responsável</h2>
             <p>
-                A {laboratorio.sigla}, {laboratorio.nome}, fica em {laboratorio.cidade}.
+                O {laboratorio.sigla}, {laboratorio.nome}, fica em {laboratorio.cidade}.
                 Para qualquer assunto sobre seus dados, escreva para <a href={`mailto:${email}`}>{email}</a>.
             </p>
 

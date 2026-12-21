@@ -5,7 +5,7 @@ import { dados } from "../lib/dados"
 
 export const metadata: Metadata = {
     title: "Transparência · NARA",
-    description: "Quem é a NARA, quem financia e com quem trabalha em cada projeto, e onde está o código aberto.",
+    description: "Quem é o NARA, quem financia e com quem trabalha em cada projeto, e onde está o código aberto.",
     alternates: { canonical: "/transparencia" },
 }
 
@@ -55,7 +55,7 @@ export default function Transparencia() {
             </div>
 
             <h2>Equipe</h2>
-            <p>A {laboratorio.sigla} tem {membros.length} membros ativos, entre estudantes e pesquisadores:</p>
+            <p>O {laboratorio.sigla} tem {membros.length} membros ativos, entre estudantes e pesquisadores:</p>
             <ul>
                 {membros.map((m) => (
                     <li key={m.id}><strong>{m.nome}</strong>: {m.funcao}</li>

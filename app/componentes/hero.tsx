@@ -8,9 +8,9 @@ type Props = {
 }
 
 const FOTOS = [
-    { src: "/vivencia/apresentacao_sead.jpeg", alt: "Equipe da NARA apresentando a pesquisa sobre analfabetismo na Semana de Administração da UFMA", legenda: "Apresentação na SEAD · UFMA" },
-    { src: "/vivencia/visita_mpma.jpeg", alt: "Equipe da NARA em visita ao Ministério Público do Maranhão", legenda: "Visita ao MPMA" },
-    { src: "/vivencia/sala.jpeg", alt: "Sala da NARA", legenda: "Nossa sala" },
+    { src: "/vivencia/apresentacao_sead.jpeg", alt: "Equipe do NARA apresentando a pesquisa sobre analfabetismo na Semana de Administração da UFMA", legenda: "Apresentação na SEAD · UFMA" },
+    { src: "/vivencia/visita_mpma.jpeg", alt: "Equipe do NARA em visita ao Ministério Público do Maranhão", legenda: "Visita ao MPMA" },
+    { src: "/vivencia/sala.jpeg", alt: "Sala do NARA", legenda: "Nossa sala" },
 ]
 
 const SERVICOS = ["Sistemas sob encomenda", "Painéis de dados", "Sites e landing pages"]
@@ -27,7 +27,7 @@ export default function Hero({ sigla, nome, cidade }: Props) {
                     </h1>
 
                     <p className="max-w-2xl text-pretty text-lg leading-relaxed text-neutral-600">
-                        A {sigla}, {nome}, une conhecimento, análise e tecnologia
+                        O {sigla}, {nome}, une conhecimento, análise e tecnologia
                         {cidade ? ` em ${cidade}` : ""}. Transformamos informações e processos complexos em
                         soluções claras, que ajudam instituições e empresas a decidir melhor.
                     </p>

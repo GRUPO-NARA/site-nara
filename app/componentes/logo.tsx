@@ -1,4 +1,4 @@
-/** Logotipo da NARA (wordmark vetorial). Herda a cor do texto: use text-* para mudar. */
+/** Logotipo do NARA (wordmark vetorial). Herda a cor do texto: use text-* para mudar. */
 export default function Logo({ className = "h-5 w-auto" }: { className?: string }) {
     return (
         <svg viewBox="373.27 461.81 1173.46 156.30" fill="currentColor" className={className} role="img" aria-label="NARA">

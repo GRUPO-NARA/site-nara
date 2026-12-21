@@ -80,7 +80,7 @@ export default function Projetos({ itens }: { itens: Trabalho[] }) {
                         rotulo="Projetos"
                         titulo="O que estamos construindo."
                         complemento="Software com dados para quem decide."
-                        descricao="Plataformas web, sistemas de gestão e ferramentas educativas desenvolvidas pelos squads da NARA, do pipeline de dados à interface."
+                        descricao="Plataformas web, sistemas de gestão e ferramentas educativas desenvolvidas pelos squads do NARA, do pipeline de dados à interface."
                     />
 
                     {atual && (

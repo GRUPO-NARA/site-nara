@@ -1,7 +1,7 @@
 import type { Trabalho } from "../lib/dados"
 
 /**
- * Projetos de software da NARA.
+ * Projetos de software do NARA.
  * status: planejado | em-andamento | pausado | concluido
  * principal: true aparece no rodapé.
  * repositorio: nome do repositório em GRUPO-NARA (o link só aparece se ele estiver em REPOSITORIOS_PUBLICOS, em app/lib/catalogo.ts).

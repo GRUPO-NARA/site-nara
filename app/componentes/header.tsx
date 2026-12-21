@@ -109,7 +109,7 @@ export default function Header({ github }: { github: string }) {
                 </nav>
 
                 <div className="hidden items-center gap-2 md:flex">
-                    <Botao href={github} variante="fantasma" tamanho="sm" aria-label="GitHub da NARA">
+                    <Botao href={github} variante="fantasma" tamanho="sm" aria-label="GitHub do NARA">
                         <Icone nome="github" />
                     </Botao>
                     <Botao href="#contato" tamanho="sm">Fale com a gente</Botao>

@@ -1,7 +1,7 @@
 import type { Trabalho } from "../lib/dados"
 
 /**
- * Pesquisas da NARA.
+ * Pesquisas do NARA.
  * status: planejada | em-andamento | concluida
  * etapa: revisao | coleta | tratamento | analise | escrita | submissao | publicada
  * resultados: lista de conquistas (prêmios, artigos). resultados_texto: resumo dos achados.

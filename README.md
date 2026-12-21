@@ -135,7 +135,7 @@ Todos ficam em `app/componentes/`, na ordem em que aparecem na página:
 
 ### Sistema de design
 
-Segue o manual da marca da NARA (apresentação "Apresentação NARA"), com a estrutura de página inspirada em [dub.co/about](https://dub.co/about) e [cal.com](https://cal.com/pt-BR).
+Segue o manual da marca do NARA (apresentação "Apresentação NARA"), com a estrutura de página inspirada em [dub.co/about](https://dub.co/about) e [cal.com](https://cal.com/pt-BR).
 
 - **Paleta:** branco, preto (`tinta` #231F20) e amarelo `marca` #FAEA26, definidos em `app/globals.css`. O amarelo entra como fundo (botão `variante="marca"`, faixa `<Secao tom="marca">`, cabeçalho do logo) ou como texto sobre preto. Nunca use amarelo como texto sobre branco: não tem contraste.
 - **Tipografia:** títulos em caixa alta com a fonte larga (`font-exibicao`); texto em Poppins (`font-sans`). Para usar a Mortend Bold quando houver licença, veja o comentário em `app/layout.tsx`.

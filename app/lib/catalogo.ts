@@ -51,7 +51,7 @@ export const RECURSOS: Recurso[] = [
         id: "template-pesquisa",
         nome: "Template de Pesquisa",
         tipo: "Template",
-        descricao: "Estrutura padrão das pesquisas da NARA: metodologia, dados brutos e tratados, notebooks numerados, dashboard e artigo.",
+        descricao: "Estrutura padrão das pesquisas do NARA: metodologia, dados brutos e tratados, notebooks numerados, dashboard e artigo.",
         topicos: ["Reprodutibilidade", "Jupyter", "Streamlit"],
         href: `${GITHUB_ORG}/template-pesquisa`,
     },

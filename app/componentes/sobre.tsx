@@ -30,7 +30,7 @@ export default function Sobre({ laboratorio, membrosAtivos, totalProjetos, total
                 <div className="mt-14 max-w-3xl">
                     <div data-revelar className="flex flex-col gap-5 text-lg leading-relaxed text-neutral-600">
                         <p>
-                            A <strong className="font-semibold text-neutral-950">{laboratorio.sigla}</strong> nasce da integração entre conhecimento, análise e tecnologia. Somos um núcleo de estudantes que une tecnologia, pesquisa e negócios{laboratorio.cidade ? ` em ${laboratorio.cidade}` : ""}.
+                            O <strong className="font-semibold text-neutral-950">{laboratorio.sigla}</strong> nasce da integração entre conhecimento, análise e tecnologia. Somos um núcleo de estudantes que une tecnologia, pesquisa e negócios{laboratorio.cidade ? ` em ${laboratorio.cidade}` : ""}.
                         </p>
                         <p>
                             Trabalhamos com o ciclo completo do dado: coleta e tratamento de bases públicas, modelagem,

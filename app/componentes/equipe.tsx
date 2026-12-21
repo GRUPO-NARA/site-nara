@@ -17,11 +17,11 @@ const AREAS: Record<string, string> = {
 }
 
 const GALERIA = [
-    { src: "/equipe/equipe.jpeg", alt: "Equipe da NARA reunida" },
+    { src: "/equipe/equipe.jpeg", alt: "Equipe do NARA reunida" },
     { src: "/vivencia/primeira_foto_sala.jpeg", alt: "Primeira foto do grupo na nossa sala" },
-    { src: "/vivencia/cafe_nara.jpeg", alt: "Café de integração da NARA" },
-    { src: "/vivencia/corrida.jpeg", alt: "Membros da NARA em uma corrida" },
-    { src: "/vivencia/primeiro_natal.jpeg", alt: "Confraternização de fim de ano da NARA" },
+    { src: "/vivencia/cafe_nara.jpeg", alt: "Café de integração do NARA" },
+    { src: "/vivencia/corrida.jpeg", alt: "Membros do NARA em uma corrida" },
+    { src: "/vivencia/primeiro_natal.jpeg", alt: "Confraternização de fim de ano do NARA" },
 ]
 
 function urlGithub(usuario: string) {
