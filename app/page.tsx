@@ -1,6 +1,5 @@
 import Header from "./componentes/header"
 import Hero from "./componentes/hero"
-import Parceiros from "./componentes/parceiros"
 import Sobre from "./componentes/sobre"
 import Importancia from "./componentes/importancia"
 import Projetos from "./componentes/projetos"
@@ -15,15 +14,11 @@ import { dados } from "./lib/dados"
 export default function Nara() {
     const { laboratorio, membros, projetos, pesquisas } = dados
 
-    const pesquisaAtiva = pesquisas.find((p) => p.status === "em-andamento")
-    const novidade = pesquisaAtiva ? { rotulo: `Pesquisa: ${pesquisaAtiva.nome}`, href: "#pesquisas" } : undefined
-
     return (
         <>
             <Header github={laboratorio.links.github ?? "https://github.com/GRUPO-NARA"} />
             <main>
-                <Hero sigla={laboratorio.sigla} nome={laboratorio.nome} cidade={laboratorio.cidade} novidade={novidade} />
-                <Parceiros />
+                <Hero sigla={laboratorio.sigla} nome={laboratorio.nome} cidade={laboratorio.cidade} />
                 <Sobre
                     laboratorio={laboratorio}
                     membrosAtivos={membros.length}
@@ -32,10 +27,10 @@ export default function Nara() {
                 />
                 <Importancia />
                 <Projetos itens={projetos} />
-                <Pesquisas itens={pesquisas} linkTemplate={`${laboratorio.links.github ?? "https://github.com/GRUPO-NARA"}/template-pesquisa`} />
+                <Pesquisas itens={pesquisas} />
                 <Formacao />
                 <Equipe sigla={laboratorio.sigla} membros={membros} />
-                <Contato email={laboratorio.email} laboratorio={laboratorio.laboratorio} cidade={laboratorio.cidade} />
+                <Contato email={laboratorio.email} cidade={laboratorio.cidade} />
             </main>
             <Footer laboratorio={laboratorio} projetos={projetos} />
             <Efeitos />

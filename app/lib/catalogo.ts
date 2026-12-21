@@ -3,13 +3,12 @@
  * Os projetos e pesquisas em si ficam em app/dados/.
  */
 
-const GITHUB_ORG = "https://github.com/GRUPO-NARA"
+export const GITHUB_ORG = "https://github.com/GRUPO-NARA"
 
 /** Repositórios públicos da organização: só esses ganham link "Código" no site. */
-const REPOSITORIOS_PUBLICOS = new Set([
+export const REPOSITORIOS_PUBLICOS = new Set([
     "NARA_Lab",
     "analise-de-dados-sobre-feminicidio",
-    "nara-handbook",
     "template-pesquisa",
     "minicurso-de-analise-de-dados",
     "minicurso-python",
@@ -25,7 +24,7 @@ export function linkRepositorio(repositorio?: string | null): string | null {
 export type Recurso = {
     id: string
     nome: string
-    tipo: "Minicurso" | "Template" | "Documentação"
+    tipo: "Minicurso" | "Template"
     descricao: string
     topicos: string[]
     href: string
@@ -52,17 +51,9 @@ export const RECURSOS: Recurso[] = [
         id: "template-pesquisa",
         nome: "Template de Pesquisa",
         tipo: "Template",
-        descricao: "Estrutura padrão das pesquisas do NARA: metodologia, dados brutos e tratados, notebooks numerados, dashboard e artigo.",
+        descricao: "Estrutura padrão das pesquisas da NARA: metodologia, dados brutos e tratados, notebooks numerados, dashboard e artigo.",
         topicos: ["Reprodutibilidade", "Jupyter", "Streamlit"],
         href: `${GITHUB_ORG}/template-pesquisa`,
-    },
-    {
-        id: "handbook",
-        nome: "NARA Handbook",
-        tipo: "Documentação",
-        descricao: "Como o grupo se organiza: áreas, processo de trabalho, protocolo de pesquisa, nivelamento e infraestrutura.",
-        topicos: ["Processo", "Protocolo", "Nivelamento"],
-        href: "https://handbook.nucleonara.tech",
     },
 ]
 
@@ -75,15 +66,9 @@ export function rotuloStatus(status: string): string {
         planejado: "Planejado",
         planejada: "Planejada",
         pausado: "Pausado",
+        demonstrativo: "Demonstrativo",
     }
     return rotulos[status] ?? status
-}
-
-/** Tom do ponto de status: em andamento (âmbar), concluído (verde), resto (cinza). */
-export function tomStatus(status: string): "ativo" | "concluido" | "neutro" {
-    if (status === "em-andamento") return "ativo"
-    if (status === "concluido" || status === "concluida") return "concluido"
-    return "neutro"
 }
 
 export const ETAPAS_PESQUISA = [

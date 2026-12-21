@@ -1,7 +1,7 @@
 import type { Trabalho } from "../lib/dados"
 
 /**
- * Pesquisas do NARA.
+ * Pesquisas da NARA.
  * status: planejada | em-andamento | concluida
  * etapa: revisao | coleta | tratamento | analise | escrita | submissao | publicada
  * resultados: lista de conquistas (prêmios, artigos). resultados_texto: resumo dos achados.
@@ -18,7 +18,7 @@ export const pesquisas: Trabalho[] = [
         objetivo: "Entender onde e por que os feminicídios acontecem no Maranhão, reunindo as bases oficiais, comparando os números entre elas e relacionando os casos com indicadores sociais e com os serviços de proteção existentes em cada município.",
         metodologia: "As bases do Sinesp, do Anuário e do Retrato do FBSP, do painel do MPMA e do SIM/DataSUS foram baixadas por scripts reproduzíveis em Python, comparadas entre si e cruzadas com indicadores socioeconômicos e com a MUNIC 2023 (delegacia da mulher, casa-abrigo e centro de referência).",
         resultados_texto: "As bases oficiais não batem: o total de feminicídios de 2024 tem quatro versões (de 1.400 a 1.504). Cidades pequenas e municípios com menor escolaridade feminina têm taxas maiores, e nos lugares mais pobres uma parte menor das mortes de mulheres é registrada como feminicídio, o que faz o número oficial subestimar o problema onde ele é maior.",
-        vinculo: "UEMA · LEA · NARA",
+        vinculo: "NARA",
         fontes: [
             "Sinesp",
             "FBSP",
@@ -48,7 +48,7 @@ export const pesquisas: Trabalho[] = [
             "Premiação de destaque na XVIII Semana de Administração da UFMA (SEAD 2025)"
         ],
         resultados_texto: "O estudo evidenciou a redução do analfabetismo no período analisado, além de diferenças relevantes entre municípios. O tratamento dos dados e as visualizações formaram uma base consistente para novas análises e para o acompanhamento de indicadores sociais.",
-        vinculo: "UEMA · Trabalho apresentado na 18ª Semana Acadêmica de Administração da UFMA",
+        vinculo: "Trabalho apresentado na 18ª Semana Acadêmica de Administração da UFMA",
         periodo: "1991–2022",
         fontes: [
             "IPEADATA"

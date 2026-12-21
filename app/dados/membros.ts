@@ -3,7 +3,7 @@ import type { Membro } from "../lib/dados"
 /**
  * Membros ativos, na ordem em que aparecem no site.
  * foto: caminho dentro de public/ (ex.: equipe/nome.jpg). github: só o usuário.
- * area: coordenacao | pesquisa | backend | frontend | fullstack | machine-learning | engenharia-de-dados | infra-seguranca
+ * area: coordenacao | pesquisa | backend | frontend | fullstack | machine-learning | engenharia-de-dados | infra-seguranca | vendas | marketing
  */
 export const membros: Membro[] = [
     {
@@ -12,7 +12,7 @@ export const membros: Membro[] = [
         funcao: "Pesquisador, desenvolvedor e gestor do grupo",
         perfil: "Analista de Dados e Desenvolvimento Full Stack",
         area: "coordenacao",
-        github: "CapJul",
+        github: "juliocesarcosta-dev",
         linkedin: null,
         foto: "equipe/julio.jpeg",
         posicao_foto: "50% 50%"
@@ -92,6 +92,46 @@ export const membros: Membro[] = [
         github: "f3rnandesov",
         linkedin: null,
         foto: "equipe/pedro.jpeg",
+        posicao_foto: "50% 50%"
+    },
+    {
+        id: "maria",
+        nome: "Maria Eduarda dos Santos Silva Pereira",
+        funcao: "Vendas e pesquisa de mercado",
+        area: "vendas",
+        github: "dudinhass",
+        linkedin: null,
+        foto: "equipe/maria.jpg",
+        posicao_foto: "50% 50%"
+    },
+    {
+        id: "pedro-mary",
+        nome: "Pedro Mary",
+        funcao: "Vendas e pesquisa de mercado",
+        area: "vendas",
+        github: null,
+        linkedin: null,
+        foto: "equipe/pedro-mary.jpg",
+        posicao_foto: "50% 50%"
+    },
+    {
+        id: "julia",
+        nome: "Julia Lima",
+        funcao: "Marketing e pesquisa",
+        area: "marketing",
+        github: null,
+        linkedin: null,
+        foto: "equipe/julia.jpg",
+        posicao_foto: "50% 50%"
+    },
+    {
+        id: "ana-lu",
+        nome: "Ana Lu",
+        funcao: "Marketing e pesquisa",
+        area: "marketing",
+        github: null,
+        linkedin: null,
+        foto: "equipe/ana-lu.jpg",
         posicao_foto: "50% 50%"
     }
 ]

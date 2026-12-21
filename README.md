@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/GRUPO-NARA/site-nara/actions/workflows/ci.yml/badge.svg)](https://github.com/GRUPO-NARA/site-nara/actions/workflows/ci.yml)
 
-Site institucional do **NARA – Núcleo de Análise e Recursos Analíticos**, grupo de pesquisa do LEA (Engenharia da Computação, UEMA, São Luís – MA).
+Site institucional do **NARA – Núcleo de Análise e Recursos Analíticos**, núcleo de tecnologia e análise de dados formado por estudantes de Engenharia da Computação em São Luís – MA.
 
 O site tem uma página só, com estas seções: início, parceiros, sobre, pilares, projetos, pesquisas, formação, equipe e contato. Todo o conteúdo (membros, projetos, pesquisas e dados do laboratório) fica **neste repositório**, em `app/dados/`.
 
@@ -29,7 +29,7 @@ O site tem uma página só, com estas seções: início, parceiros, sobre, pilar
 | Tailwind CSS | 4 |
 | Node.js | 22 (recomendado) |
 
-Fontes: Geist e Geist Mono, via `next/font/google`.
+Fontes: Poppins (texto), Krona One (títulos, no lugar da Mortend Bold do manual de marca) e Geist Mono (detalhes), via `next/font/google`.
 
 ## Como rodar
 
@@ -55,7 +55,7 @@ Os dados são arquivos TypeScript em `app/dados/`, importados por `app/lib/dados
 
 | Arquivo | Conteúdo |
 |---|---|
-| `app/dados/laboratorio.ts` | Sigla, nome, laboratório, instituição, curso, e-mail, links (GitHub, LinkedIn, Instagram, handbook) e estatísticas |
+| `app/dados/laboratorio.ts` | Sigla, nome, curso, cidade, e-mail, links (GitHub, LinkedIn, Instagram) e estatísticas |
 | `app/dados/membros.ts` | Membros ativos, na ordem em que aparecem no site |
 | `app/dados/projetos.ts` | Projetos de software. `principal: true` coloca o projeto no rodapé |
 | `app/dados/pesquisas.ts` | Pesquisas, com `etapa` (barra de progresso), `resultados` (conquistas) e `resultados_texto` |
@@ -125,7 +125,7 @@ Todos ficam em `app/componentes/`, na ordem em que aparecem na página:
 | `importancia.tsx` | `#importancia` | Os quatro pilares do grupo | Texto fixo |
 | `projetos.tsx` | `#projetos`, `#todos-projetos` | Vitrine escura com as telas dos projetos + grade com filtro por situação | `app/dados/projetos.ts` |
 | `pesquisas.tsx` | `#pesquisas` | Pesquisas com etapa atual, conquistas, painel e código | `app/dados/pesquisas.ts` |
-| `formacao.tsx` | `#formacao` | Minicursos, template de pesquisa e handbook | `RECURSOS` em `app/lib/catalogo.ts` |
+| `formacao.tsx` | `#formacao` | Minicursos e template de pesquisa | `RECURSOS` em `app/lib/catalogo.ts` |
 | `equipe.tsx` | `#equipe` | Cards dos membros ativos e galeria contínua de fotos | `membros` |
 | `contato.tsx` | `#contato` | Chamada final e formulário (Formspree) | `laboratorio.email` |
 | `footer.tsx` | — | Links de projetos, seções, recursos e redes | `laboratorio.links`, projetos com `principal: true` |
@@ -135,11 +135,15 @@ Todos ficam em `app/componentes/`, na ordem em que aparecem na página:
 
 ### Sistema de design
 
-Inspirado em [dub.co/about](https://dub.co/about) (base clara, títulos grandes com um trecho em cinza, grades com linhas finas e células numeradas, mosaico de fotos) e em [cal.com](https://cal.com/pt-BR) (selo "Novo", vitrine de produto em moldura escura).
+Segue o manual da marca da NARA (apresentação "Apresentação NARA"), com a estrutura de página inspirada em [dub.co/about](https://dub.co/about) e [cal.com](https://cal.com/pt-BR).
 
-- Cores neutras (`neutral-*`); o âmbar do NARA (`marca`, `marca-escura`, `marca-clara`, definidos em `app/globals.css`) só aparece em detalhes: status em andamento, numeração, conquistas.
+- **Paleta:** branco, preto (`tinta` #231F20) e amarelo `marca` #FAEA26, definidos em `app/globals.css`. O amarelo entra como fundo (botão `variante="marca"`, faixa `<Secao tom="marca">`, cabeçalho do logo) ou como texto sobre preto. Nunca use amarelo como texto sobre branco: não tem contraste.
+- **Tipografia:** títulos em caixa alta com a fonte larga (`font-exibicao`); texto em Poppins (`font-sans`). Para usar a Mortend Bold quando houver licença, veja o comentário em `app/layout.tsx`.
+- **Destaque de palavra:** `<Marca>` (caixa preta com texto amarelo), como nas peças da marca.
+- **Fundos:** `.fundo-grade` (papel quadriculado com linhas tracejadas) e `.fundo-grade-escuro` para seções pretas.
+- **Logo:** `public/logo/nara.svg` e o componente `<Logo>` (`app/componentes/logo.tsx`), que herda a cor do texto. Ícone da aba em `app/icon.svg` e `app/favicon.ico`; imagem de compartilhamento em `app/opengraph-image.jpg`.
 - Toda seção usa `<Secao>` + `<Container>` + `<CabecalhoSecao>`. Para uma seção nova, comece por essas peças em vez de copiar classes.
-- Cantos `rounded-xl`/`rounded-2xl`, bordas `neutral-200`, botões `rounded-lg` (`<Botao variante="primario | secundario | fantasma | claro">`).
+- Cantos `rounded-xl`/`rounded-2xl`, bordas `neutral-200`, botões `rounded-lg` (`<Botao variante="primario | marca | secundario | fantasma | claro">`).
 
 Funções de apoio em `app/lib/dados.ts`:
 
@@ -191,7 +195,7 @@ O site roda na VPS do laboratório, gerenciada pelo **Coolify**, a partir do `Do
 - **Três estágios:** instala as dependências (`npm ci`), faz o build e copia para uma imagem final só o servidor standalone do Next.js (`output: "standalone"` em `next.config.ts`), `public/` e `.next/static`.
 - **Usuário sem privilégios:** o servidor roda como `nextjs` (uid 1001), não como root.
 - **Health check:** a cada 30 s o Docker chama `GET /api/health` (`app/api/health/route.ts`), que responde `{"status":"ok"}`. Depois de 3 falhas seguidas o container fica `unhealthy`. Num deploy, o Coolify só troca o container antigo pelo novo quando o novo fica saudável, então um build quebrado não derruba o site.
-- **Fontes:** o build baixa Geist do Google Fonts (`next/font`), então precisa de internet no momento do build.
+- **Fontes:** o build baixa Poppins, Krona One e Geist Mono do Google Fonts (`next/font`), então precisa de internet no momento do build.
 
 Para testar a imagem localmente:
 

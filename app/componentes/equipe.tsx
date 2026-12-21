@@ -12,14 +12,16 @@ const AREAS: Record<string, string> = {
     "machine-learning": "Aprendizado de Máquina",
     "engenharia-de-dados": "Engenharia de Dados",
     "infra-seguranca": "Infraestrutura e Segurança",
+    vendas: "Vendas e Pesquisa de Mercado",
+    marketing: "Marketing e Pesquisa",
 }
 
 const GALERIA = [
-    { src: "/equipe/equipe.jpeg", alt: "Equipe do NARA reunida" },
-    { src: "/vivencia/primeira_foto_sala.jpeg", alt: "Primeira foto do grupo na sala do LEA" },
-    { src: "/vivencia/cafe_nara.jpeg", alt: "Café de integração do NARA" },
-    { src: "/vivencia/corrida_na_uema.jpeg", alt: "Membros do NARA na corrida da UEMA" },
-    { src: "/vivencia/primeiro_natal.jpeg", alt: "Confraternização de fim de ano do NARA" },
+    { src: "/equipe/equipe.jpeg", alt: "Equipe da NARA reunida" },
+    { src: "/vivencia/primeira_foto_sala.jpeg", alt: "Primeira foto do grupo na nossa sala" },
+    { src: "/vivencia/cafe_nara.jpeg", alt: "Café de integração da NARA" },
+    { src: "/vivencia/corrida.jpeg", alt: "Membros da NARA em uma corrida" },
+    { src: "/vivencia/primeiro_natal.jpeg", alt: "Confraternização de fim de ano da NARA" },
 ]
 
 function urlGithub(usuario: string) {
@@ -36,7 +38,7 @@ export default function Equipe({ sigla, membros }: { sigla: string; membros: Mem
                     numero="05"
                     rotulo="Equipe"
                     titulo={`Construir no ${sigla} é aprender em conjunto.`}
-                    complemento={`${membros.length} discentes de Engenharia da Computação.`}
+                    complemento={`${membros.length} pessoas entre tecnologia, pesquisa e negócios.`}
                     descricao="Cada pessoa tem uma área principal de especialidade e trabalha em squads com colegas de outras áreas, com revisão e apoio de uma referência técnica."
                 />
 
@@ -66,7 +68,7 @@ export default function Equipe({ sigla, membros }: { sigla: string; membros: Mem
                                     <div className="flex min-w-0 flex-col gap-0.5">
                                         <h3 className="text-balance font-semibold leading-snug tracking-tight text-neutral-950">{m.nome}</h3>
                                         {m.funcao && <p className="text-sm text-neutral-600">{m.funcao}</p>}
-                                        {area && <p className="text-xs text-neutral-400">{area}</p>}
+                                        {area && area.toLowerCase() !== m.funcao?.toLowerCase() && <p className="text-xs text-neutral-400">{area}</p>}
                                     </div>
                                     <div className="flex shrink-0 gap-0.5">
                                         {m.github && (

@@ -1,4 +1,5 @@
-import Image from "next/image"
+import Link from "next/link"
+import Logo from "./logo"
 import type { Laboratorio, Trabalho } from "../lib/dados"
 import { Container, Icone } from "./ui"
 
@@ -20,22 +21,21 @@ export default function Footer({ laboratorio, projetos }: Props) {
             titulo: "Projetos",
             itens: projetos
                 .filter((p) => p.principal)
-                .map((p) => ({ nome: p.nome.split(":")[0], href: p.url ?? "#projetos" })),
+                .map((p) => ({ nome: p.nome.split(":")[0], href: p.url ?? "/#projetos" })),
         },
         {
             titulo: "Grupo",
             itens: [
-                { nome: "Sobre", href: "#sobre" },
-                { nome: "Pesquisas", href: "#pesquisas" },
-                { nome: "Formação", href: "#formacao" },
-                { nome: "Equipe", href: "#equipe" },
-                { nome: "Contato", href: "#contato" },
+                { nome: "Sobre", href: "/#sobre" },
+                { nome: "Pesquisas", href: "/#pesquisas" },
+                { nome: "Formação", href: "/#formacao" },
+                { nome: "Equipe", href: "/#equipe" },
+                { nome: "Contato", href: "/#contato" },
             ],
         },
         {
             titulo: "Recursos",
             itens: [
-                { nome: "Handbook", href: links.handbook },
                 { nome: "Repositórios", href: links.github },
             ].filter((i) => i.href),
         },
@@ -46,12 +46,11 @@ export default function Footer({ laboratorio, projetos }: Props) {
             <Container className="flex flex-col gap-14 py-16">
                 <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
                     <div className="flex flex-col gap-5 lg:col-span-5">
-                        <a href="#inicio" aria-label="Voltar ao início" className="flex w-fit items-center gap-2.5">
-                            <Image src="/logo/logo.png" width={100} height={80} alt="" className="h-9 w-auto" />
-                            <span className="text-sm font-semibold tracking-tight">{laboratorio.sigla}</span>
-                        </a>
+                        <Link href="/#inicio" aria-label="Voltar ao início" className="flex w-fit items-center gap-2.5">
+                            <Logo className="h-6 w-auto text-black" />
+                        </Link>
                         <p className="max-w-sm text-sm leading-relaxed text-neutral-500">
-                            {laboratorio.nome}. Pesquisa aplicada em ciência de dados e engenharia de software no LEA · UEMA.
+                            {laboratorio.nome}. Tecnologia e análise de dados{laboratorio.cidade ? ` em ${laboratorio.cidade}` : ""}.
                         </p>
                         <ul className="flex gap-1">
                             {redes.map((r) => (
@@ -87,9 +86,12 @@ export default function Footer({ laboratorio, projetos }: Props) {
                 </div>
 
                 <div className="flex flex-col gap-3 border-t border-neutral-200 pt-8 text-xs text-neutral-400 sm:flex-row sm:items-center sm:justify-between">
-                    <p>© {new Date().getFullYear()} {laboratorio.sigla} · {laboratorio.instituicao}</p>
-                    <p className="font-mono">{laboratorio.slogan ?? "São Luís, MA"}</p>
-                </div>
+                    <p>© {new Date().getFullYear()} {laboratorio.sigla} · {laboratorio.nome}</p>
+                    <ul className="flex gap-5">
+                        <li><Link href="/privacidade" className="transition-colors hover:text-neutral-950">Política de privacidade</Link></li>
+                        <li><Link href="/transparencia" className="transition-colors hover:text-neutral-950">Transparência</Link></li>
+                    </ul>
+                                    </div>
             </Container>
         </footer>
     )

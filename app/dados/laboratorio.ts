@@ -1,12 +1,10 @@
 import type { Laboratorio } from "../lib/dados"
 
-/** Dados gerais do NARA: nome, vínculos, e-mail, links e estatísticas. */
+/** Dados gerais da NARA: nome, vínculos, e-mail, links e estatísticas. */
 export const laboratorio: Laboratorio = {
     sigla: "NARA",
     nome: "Núcleo de Análise e Recursos Analíticos",
     slogan: "Sempre em busca de informações...",
-    laboratorio: "LEA — Laboratório de Engenharia Aplicada",
-    instituicao: "UEMA — Universidade Estadual do Maranhão",
     curso: "Engenharia da Computação",
     cidade: "São Luís, MA",
     fundacao: 2025,
@@ -19,7 +17,6 @@ export const laboratorio: Laboratorio = {
     },
     links: {
         site: "https://site.nucleonara.tech/",
-        handbook: "https://handbook.nucleonara.tech",
         evento_pesquisas: "https://observatorio.sedihpop.ma.gov.br/",
         github: "https://github.com/GRUPO-NARA",
         roadmap: "https://github.com/orgs/GRUPO-NARA/projects",

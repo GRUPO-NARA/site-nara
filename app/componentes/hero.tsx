@@ -1,51 +1,49 @@
 import Image from "next/image"
-import { Botao, Container } from "./ui"
+import { Botao, Container, Marca } from "./ui"
 
 type Props = {
     sigla: string
     nome: string
     cidade?: string
-    novidade?: { rotulo: string; href: string }
 }
 
 const FOTOS = [
-    { src: "/vivencia/apresentacao_sead.jpeg", alt: "Equipe do NARA apresentando a pesquisa sobre analfabetismo na Semana de Administração da UFMA", legenda: "Apresentação na SEAD · UFMA" },
-    { src: "/vivencia/visita_mpma.jpeg", alt: "Equipe do NARA em visita ao Ministério Público do Maranhão", legenda: "Visita ao MPMA" },
-    { src: "/vivencia/sala.jpeg", alt: "Sala do NARA no Laboratório de Engenharia Aplicada da UEMA", legenda: "Nossa sala" },
+    { src: "/vivencia/apresentacao_sead.jpeg", alt: "Equipe da NARA apresentando a pesquisa sobre analfabetismo na Semana de Administração da UFMA", legenda: "Apresentação na SEAD · UFMA" },
+    { src: "/vivencia/visita_mpma.jpeg", alt: "Equipe da NARA em visita ao Ministério Público do Maranhão", legenda: "Visita ao MPMA" },
+    { src: "/vivencia/sala.jpeg", alt: "Sala da NARA", legenda: "Nossa sala" },
 ]
 
-export default function Hero({ sigla, nome, cidade, novidade }: Props) {
+const SERVICOS = ["Sistemas sob encomenda", "Painéis de dados", "Sites e landing pages"]
+
+export default function Hero({ sigla, nome, cidade }: Props) {
     return (
         <section id="inicio" className="relative overflow-hidden bg-white pb-16 pt-14 sm:pb-24 sm:pt-20">
-            <div aria-hidden="true" className="fundo-pontos pointer-events-none absolute inset-x-0 top-0 h-[420px] [mask-image:linear-gradient(to_bottom,black,transparent)]" />
+            <div aria-hidden="true" className="fundo-grade pointer-events-none absolute inset-x-0 top-0 h-[560px] [mask-image:linear-gradient(to_bottom,black_40%,transparent)]" />
 
             <Container className="relative">
-                <div className="flex max-w-3xl flex-col items-start gap-6">
-                    {novidade && (
-                        <a
-                            href={novidade.href}
-                            className="group inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-white py-1 pl-1 pr-3 text-sm text-neutral-600 shadow-xs transition-colors hover:border-neutral-300"
-                        >
-                            <span className="rounded-full bg-neutral-950 px-2 py-0.5 text-xs font-medium text-white">Novo</span>
-                            <span>{novidade.rotulo}</span>
-                            <span aria-hidden="true" className="text-neutral-400 transition-transform group-hover:translate-x-0.5">→</span>
-                        </a>
-                    )}
-
-                    <h1 className="text-balance text-4xl font-semibold tracking-tight text-neutral-950 sm:text-6xl sm:leading-[1.02]">
-                        Transformamos dados públicos em decisões{" "}
-                        <span className="text-neutral-400">para o Maranhão.</span>
+                <div className="flex max-w-4xl flex-col items-start gap-7">
+                    <h1 className="font-exibicao text-[2rem] uppercase leading-[1.15] text-black sm:text-6xl sm:leading-[1.08]">
+                        Tecnologia e <Marca>análise de dados</Marca>
                     </h1>
 
                     <p className="max-w-2xl text-pretty text-lg leading-relaxed text-neutral-600">
-                        O {sigla}, {nome}, é o grupo de pesquisa aplicada em ciência de dados e
-                        engenharia de software do LEA · UEMA{cidade ? `, em ${cidade}` : ""}. Construímos
-                        plataformas, painéis e estudos para o setor público, a academia e empresas.
+                        A {sigla}, {nome}, une conhecimento, análise e tecnologia
+                        {cidade ? ` em ${cidade}` : ""}. Transformamos informações e processos complexos em
+                        soluções claras, que ajudam instituições e empresas a decidir melhor.
                     </p>
 
+                    <ul className="flex flex-wrap gap-2" aria-label="O que fazemos">
+                        {SERVICOS.map((s) => (
+                            <li key={s} className="flex items-center gap-2 rounded-md border border-black bg-white px-3 py-1.5 text-sm font-medium text-black">
+                                <span aria-hidden="true" className="h-2 w-2 rotate-45 bg-marca ring-1 ring-black" />
+                                {s}
+                            </li>
+                        ))}
+                    </ul>
+
                     <div className="flex flex-wrap items-center gap-3">
-                        <Botao href="#projetos" seta>Ver projetos</Botao>
-                        <Botao href="#pesquisas" variante="secundario">Conhecer as pesquisas</Botao>
+                        <Botao href="#contato" seta>Fale com a gente</Botao>
+                        <Botao href="#projetos" variante="secundario">Ver projetos</Botao>
                     </div>
                 </div>
 

@@ -10,14 +10,6 @@ type Props = {
 }
 
 export default function Sobre({ laboratorio, membrosAtivos, totalProjetos, totalPesquisas }: Props) {
-    const ficha: [string, string][] = [
-        ["Laboratório", laboratorio.laboratorio],
-        ["Instituição", laboratorio.instituicao],
-        ["Curso", laboratorio.curso],
-        ["Área principal", laboratorio.area_principal],
-        ...(laboratorio.fundacao ? [["Fundação", String(laboratorio.fundacao)] as [string, string]] : []),
-    ]
-
     const numeros = [
         { valor: totalProjetos, rotulo: "Projetos de software" },
         { valor: totalPesquisas, rotulo: "Pesquisas com dados públicos" },
@@ -35,12 +27,10 @@ export default function Sobre({ laboratorio, membrosAtivos, totalProjetos, total
                     complemento="entregas que resolvem problemas reais."
                 />
 
-                <div className="mt-14 grid grid-cols-1 gap-12 lg:grid-cols-12">
-                    <div data-revelar className="flex flex-col gap-5 text-lg leading-relaxed text-neutral-600 lg:col-span-7">
+                <div className="mt-14 max-w-3xl">
+                    <div data-revelar className="flex flex-col gap-5 text-lg leading-relaxed text-neutral-600">
                         <p>
-                            O <strong className="font-semibold text-neutral-950">{laboratorio.sigla}</strong> é uma vertente do
-                            Laboratório de Engenharia Aplicada da Universidade Estadual do Maranhão, formada por discentes de
-                            Engenharia da Computação.
+                            A <strong className="font-semibold text-neutral-950">{laboratorio.sigla}</strong> nasce da integração entre conhecimento, análise e tecnologia. Somos um núcleo de estudantes que une tecnologia, pesquisa e negócios{laboratorio.cidade ? ` em ${laboratorio.cidade}` : ""}.
                         </p>
                         <p>
                             Trabalhamos com o ciclo completo do dado: coleta e tratamento de bases públicas, modelagem,
@@ -49,19 +39,10 @@ export default function Sobre({ laboratorio, membrosAtivos, totalProjetos, total
                         </p>
                         <p>
                             Cada projeto monta um squad com pessoas das áreas de que precisa (pesquisa, back-end,
-                            front-end, dados, aprendizado de máquina e infraestrutura) e segue o mesmo processo, documentado
-                            no nosso handbook.
+                            front-end, dados, aprendizado de máquina e infraestrutura) e segue o mesmo processo de trabalho.
                         </p>
                     </div>
 
-                    <dl data-revelar style={atraso(120)} className="divide-y divide-neutral-200 rounded-2xl border border-neutral-200 bg-neutral-50/60 px-6 lg:col-span-5">
-                        {ficha.map(([chave, valor]) => (
-                            <div key={chave} className="flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
-                                <dt className="shrink-0 text-sm text-neutral-500">{chave}</dt>
-                                <dd className="text-sm font-medium text-neutral-950 sm:text-right">{valor}</dd>
-                            </div>
-                        ))}
-                    </dl>
                 </div>
 
                 <dl className="mt-16 grid grid-cols-2 overflow-hidden rounded-2xl border border-neutral-200 lg:grid-cols-4">

@@ -1,50 +1,48 @@
 import { atraso } from "../lib/estilo"
 import { CabecalhoSecao, Container, Secao } from "./ui"
 
+/** Pilares da marca, como no manual: três pontos ligados por linhas. */
 const PILARES = [
     {
-        titulo: "Impacto regional",
-        texto: "Nossos projetos partem de problemas concretos do Maranhão e entregam ferramentas para instituições locais e para a população.",
+        titulo: "Estabilidade",
+        texto: "Estrutura sólida e objetiva. Métodos documentados, código revisado e entregas que continuam de pé depois que o projeto termina.",
     },
     {
-        titulo: "Dados abertos e reprodutíveis",
-        texto: "Usamos bases públicas, documentamos cada transformação e publicamos código e metodologia para que qualquer pessoa refaça a análise.",
+        titulo: "Confiança",
+        texto: "Segurança, consistência e credibilidade nos processos. Usamos bases públicas e publicamos metodologia para que qualquer pessoa refaça a análise.",
     },
     {
-        titulo: "Formação na prática",
-        texto: "Estudantes aprendem trabalhando em projetos reais, com revisão de código, nivelamento por área e referência técnica em cada uma.",
-    },
-    {
-        titulo: "Ponte academia–sociedade",
-        texto: "Levamos a pesquisa da universidade para órgãos públicos, empresas e eventos científicos, e trazemos de volta demandas reais.",
+        titulo: "Evolução",
+        texto: "Inovação e avanço tecnológico. Buscamos novas possibilidades e formamos estudantes trabalhando em problemas reais do Maranhão.",
     },
 ]
 
-/** Pilares do grupo, em grade com linhas finas e células numeradas. */
+/** Pilares do grupo sobre a faixa amarela, com o traçado da marca ligando os três pontos. */
 export default function Importancia() {
     return (
-        <Secao id="importancia" tom="cinza">
-            <Container>
+        <Secao id="importancia" tom="marca" className="overflow-hidden">
+            <div aria-hidden="true" className="fundo-grade pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" />
+            <Container className="relative">
                 <CabecalhoSecao
                     centralizado
                     rotulo="O que nos guia"
-                    titulo="Por que dados importam"
-                    descricao="Transformar dados brutos em conhecimento que gera ação é uma competência estratégica. É para isso que o NARA existe."
+                    titulo="Estabilidade, confiança e evolução"
+                    descricao="A simplicidade não é ausência de complexidade: é a capacidade de transformar informações e processos complexos em estruturas claras, organizadas e eficientes."
                 />
 
-                <div className="mt-14 grid grid-cols-1 overflow-hidden rounded-2xl border border-neutral-200 bg-white sm:grid-cols-2">
-                    {PILARES.map((pilar, i) => (
-                        <div
-                            key={pilar.titulo}
-                            data-revelar
-                            style={atraso((i % 2) * 100)}
-                            className="flex flex-col gap-3 border-neutral-200 p-8 sm:p-10 [&:not(:last-child)]:border-b sm:[&:nth-child(odd)]:border-r sm:[&:nth-child(3)]:border-b-0"
-                        >
-                            <span className="font-mono text-xs text-marca-escura">{String(i + 1).padStart(2, "0")}</span>
-                            <h3 className="text-xl font-semibold tracking-tight text-neutral-950">{pilar.titulo}</h3>
-                            <p className="leading-relaxed text-neutral-600">{pilar.texto}</p>
-                        </div>
-                    ))}
+                <div className="relative mt-16">
+                    {/* Linha que liga os pontos (só em telas largas, onde os pilares ficam lado a lado) */}
+                    <div aria-hidden="true" className="absolute left-[16.66%] right-[16.66%] top-[7px] hidden h-0.5 bg-black md:block" />
+                    <ol className="relative grid grid-cols-1 gap-12 md:grid-cols-3 md:gap-8">
+                        {PILARES.map((pilar, i) => (
+                            <li key={pilar.titulo} data-revelar style={atraso(i * 120)} className="flex flex-col items-center gap-4 text-center">
+                                <span aria-hidden="true" className="h-4 w-4 rotate-45 border-2 border-black bg-marca" />
+                                <span className="font-mono text-xs font-medium text-black">{String(i + 1).padStart(2, "0")}</span>
+                                <h3 className="font-exibicao text-lg uppercase text-black">{pilar.titulo}</h3>
+                                <p className="max-w-xs leading-relaxed text-neutral-800">{pilar.texto}</p>
+                            </li>
+                        ))}
+                    </ol>
                 </div>
             </Container>
         </Secao>

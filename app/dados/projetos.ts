@@ -1,7 +1,7 @@
 import type { Trabalho } from "../lib/dados"
 
 /**
- * Projetos de software do NARA.
+ * Projetos de software da NARA.
  * status: planejado | em-andamento | pausado | concluido
  * principal: true aparece no rodapé.
  * repositorio: nome do repositório em GRUPO-NARA (o link só aparece se ele estiver em REPOSITORIOS_PUBLICOS, em app/lib/catalogo.ts).
@@ -18,7 +18,7 @@ export const projetos: Trabalho[] = [
         objetivo: "Integrar dados públicos de diferentes setores sociais em uma ferramenta interativa, acessível à população e capaz de apoiar a tomada de decisões de gestores públicos e do Ministério Público do Estado do Maranhão.",
         metodologia: "Um pipeline assíncrono de ETL em Python e Pandas coleta e padroniza dados do SIDRA, SAGICAD, IMESC e IPEADATA. Os indicadores são armazenados em PostgreSQL, disponibilizados por uma API REST em Spring Boot e analisados por um serviço FastAPI com modelos de aprendizado de máquina. A interface foi desenvolvida em Next.js.",
         resultados: "A plataforma consolidou 48 séries de indicadores, contempla os 217 municípios do Maranhão e permite consultar séries históricas, gerar projeções e agrupar municípios com perfis semelhantes. A coleta assíncrona reduziu o tempo observado de processamento de cerca de dez para aproximadamente dois minutos no ambiente do projeto.",
-        vinculo: "UEMA · LEA · PIBITI/FAPEMA · Ministério Público do Estado do Maranhão",
+        vinculo: "PIBITI/FAPEMA · Ministério Público do Estado do Maranhão",
         parceiro: "Ministério Público do Maranhão (MPMA)",
         financiamento: "PIBITI/FAPEMA",
         inicio: 2026,
@@ -113,7 +113,7 @@ export const projetos: Trabalho[] = [
         destaque: "BEM-ESTAR ANIMAL",
         descricao: "Sistema de auditoria de bem-estar animal que conecta médicos veterinários auditores e frigoríficos, com acesso por CRMV e verificação facial.",
         objetivo: "Organizar e dar rastreabilidade às auditorias de bem-estar animal, com perfis separados para auditores credenciados e frigoríficos.",
-        vinculo: "NARA · LEA · UEMA",
+        vinculo: "NARA",
         stack: [
             "Next.js",
             "Spring Boot",
@@ -150,7 +150,7 @@ export const projetos: Trabalho[] = [
         objetivo: "Democratizar o acesso à análise de dados para micro e pequenas empresas, instituições públicas, organizações do terceiro setor e empreendedores que não possuem equipes técnicas especializadas.",
         metodologia: "O usuário envia dados em formatos Excel ou CSV e seleciona análises descritivas, diagnósticas ou preditivas. O sistema processa os dados, gera gráficos, dashboards e indicadores e utiliza um agente de inteligência artificial para produzir interpretações e recomendações em linguagem natural.",
         resultados: "A proposta prevê uma interface acessível, exportação de relatórios em PDF, uso individual ou corporativo e integração futura com sistemas externos. A solução está em validação conceitual e desenvolvimento de protótipo, com evolução planejada para um MVP funcional.",
-        vinculo: "UEMA · Synapse Lab · Laboratório de Engenharia Aplicada · Incubadora MARANDU",
+        vinculo: "Synapse Lab · Incubadora MARANDU",
         stack: [
             "Python",
             "Next.js",
@@ -168,5 +168,31 @@ export const projetos: Trabalho[] = [
         imagem: "projetos/vizudata.png",
         imagem_contida: true,
         principal: true
+    },
+    {
+        id: "forno-ambar",
+        nome: "Forno Âmbar: landing page de doceria",
+        categoria: "Landing page",
+        status: "demonstrativo",
+        destaque: "DEMONSTRATIVO · VENDAS",
+        descricao: "Vitrine de cookies artesanais para uma doceria fictícia, com troca de sabores no topo da página. Modelo de landing page para apresentar a clientes.",
+        objetivo: "Mostrar a negócios de alimentação como uma landing page pode apresentar produtos e atrair clientes. Projeto conceitual do setor de vendas e pesquisa de mercado.",
+        vinculo: "NARA · Vendas e pesquisa de mercado",
+        stack: ["Next.js"],
+        url: "https://doceria-for-leads.vercel.app/",
+        imagem: "projetos/doceria.jpg"
+    },
+    {
+        id: "brasa-burger",
+        nome: "Brasa Burger: landing page de hamburgueria",
+        categoria: "Landing page",
+        status: "demonstrativo",
+        destaque: "DEMONSTRATIVO · VENDAS",
+        descricao: "Página de uma hamburgueria fictícia com cardápio, sacola de pedidos e hambúrguer que se monta camada por camada ao rolar a tela.",
+        objetivo: "Mostrar a negócios de alimentação como uma landing page pode apresentar o cardápio e levar ao pedido. Projeto conceitual do setor de vendas e pesquisa de mercado.",
+        vinculo: "NARA · Vendas e pesquisa de mercado",
+        stack: ["Next.js"],
+        url: "https://hamburgueria-for-leads.vercel.app/",
+        imagem: "projetos/hamburgueria.jpg"
     }
 ]

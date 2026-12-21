@@ -30,7 +30,7 @@ function Etapas({ etapa }: { etapa?: string | null }) {
     )
 }
 
-export default function Pesquisas({ itens, linkTemplate }: { itens: Trabalho[]; linkTemplate: string }) {
+export default function Pesquisas({ itens }: { itens: Trabalho[] }) {
     const [aberto, setAberto] = useState<Trabalho | null>(null)
     if (itens.length === 0) return null
 
@@ -43,7 +43,6 @@ export default function Pesquisas({ itens, linkTemplate }: { itens: Trabalho[]; 
                     titulo="O que estamos investigando."
                     complemento="Com dados públicos e método aberto."
                     descricao="Estudos sobre o Maranhão que seguem o nosso protocolo de pesquisa: fontes documentadas, só dados agregados e análises que qualquer pessoa pode reproduzir."
-                    acao={<Botao href={linkTemplate} variante="secundario" seta>Template de pesquisa</Botao>}
                 />
 
                 <ul className="mt-14 flex flex-col gap-5">

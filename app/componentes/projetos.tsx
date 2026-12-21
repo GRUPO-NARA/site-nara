@@ -13,6 +13,7 @@ const FILTROS = [
     { id: "em-andamento", rotulo: "Em andamento" },
     { id: "concluido", rotulo: "Concluídos" },
     { id: "planejado", rotulo: "Planejados" },
+    { id: "demonstrativo", rotulo: "Demonstrativos" },
 ] as const
 
 type Filtro = (typeof FILTROS)[number]["id"]
@@ -79,7 +80,7 @@ export default function Projetos({ itens }: { itens: Trabalho[] }) {
                         rotulo="Projetos"
                         titulo="O que estamos construindo."
                         complemento="Software com dados para quem decide."
-                        descricao="Plataformas web, sistemas de gestão e ferramentas educativas desenvolvidas pelos squads do NARA, do pipeline de dados à interface."
+                        descricao="Plataformas web, sistemas de gestão e ferramentas educativas desenvolvidas pelos squads da NARA, do pipeline de dados à interface."
                     />
 
                     {atual && (

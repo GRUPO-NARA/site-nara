@@ -4,7 +4,6 @@
  */
 
 import type { ComponentProps, ReactNode } from "react"
-import { tomStatus } from "../lib/catalogo"
 
 function cx(...classes: (string | false | null | undefined)[]) {
     return classes.filter(Boolean).join(" ")
@@ -16,8 +15,8 @@ export function Container({ className, ...props }: ComponentProps<"div">) {
 }
 
 type SecaoProps = ComponentProps<"section"> & {
-    /** cinza: fundo neutral-50 | escuro: fundo neutral-950 (texto claro) */
-    tom?: "branco" | "cinza" | "escuro"
+    /** cinza: fundo neutral-50 | escuro: fundo preto (texto claro) | marca: fundo amarelo (texto preto) */
+    tom?: "branco" | "cinza" | "escuro" | "marca"
 }
 
 /** Seção da página: espaçamento vertical e borda superior padronizados. */
@@ -28,7 +27,8 @@ export function Secao({ tom = "branco", className, ...props }: SecaoProps) {
                 "relative border-t py-20 sm:py-28",
                 tom === "branco" && "border-neutral-200 bg-white",
                 tom === "cinza" && "border-neutral-200 bg-neutral-50",
-                tom === "escuro" && "border-neutral-900 bg-neutral-950 text-white",
+                tom === "escuro" && "border-black bg-black text-white",
+                tom === "marca" && "border-black bg-marca text-black",
                 className,
             )}
             {...props}
@@ -40,7 +40,7 @@ export function Secao({ tom = "branco", className, ...props }: SecaoProps) {
 export function Sobretitulo({ numero, children, escuro = false }: { numero?: string; children: ReactNode; escuro?: boolean }) {
     return (
         <p className={cx("flex items-center gap-2 font-mono text-xs uppercase tracking-wider", escuro ? "text-neutral-400" : "text-neutral-500")}>
-            {numero && <span className="text-marca-escura">{numero}</span>}
+            {numero && <span className={escuro ? "text-marca" : "bg-black px-1 text-marca"}>{numero}</span>}
             {numero && <span aria-hidden="true" className={escuro ? "text-neutral-700" : "text-neutral-300"}>/</span>}
             <span>{children}</span>
         </p>
@@ -72,7 +72,7 @@ export function CabecalhoSecao({ numero, rotulo, titulo, complemento, descricao,
         >
             <div className={cx("flex max-w-3xl flex-col gap-4", centralizado && "items-center")}>
                 <Sobretitulo numero={numero} escuro={escuro}>{rotulo}</Sobretitulo>
-                <h2 className={cx("text-balance text-3xl font-semibold tracking-tight sm:text-5xl sm:leading-[1.05]", escuro ? "text-white" : "text-neutral-950")}>
+                <h2 className={cx("text-balance font-exibicao text-2xl uppercase leading-[1.15] sm:text-4xl sm:leading-[1.1]", escuro ? "text-white" : "text-black")}>
                     {titulo}
                     {complemento && <span className={escuro ? "text-neutral-500" : "text-neutral-400"}> {complemento}</span>}
                 </h2>
@@ -88,21 +88,22 @@ export function CabecalhoSecao({ numero, rotulo, titulo, complemento, descricao,
 }
 
 type BotaoProps = ComponentProps<"a"> & {
-    variante?: "primario" | "secundario" | "fantasma" | "claro"
+    variante?: "primario" | "marca" | "secundario" | "fantasma" | "claro"
     tamanho?: "sm" | "md"
     seta?: boolean
 }
 
-/** Link com cara de botão. primario: preto | secundario: contorno | claro: branco (para fundo escuro). */
+/** Link com cara de botão. primario: preto | marca: amarelo | secundario: contorno | claro: branco (para fundo escuro). */
 export function Botao({ variante = "primario", tamanho = "md", seta = false, className, children, ...props }: BotaoProps) {
     const externo = typeof props.href === "string" && props.href.startsWith("http")
     return (
         <a
             {...(externo ? { target: "_blank", rel: "noreferrer" } : {})}
             className={cx(
-                "group inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca",
+                "group inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black",
                 tamanho === "sm" ? "h-8 px-3 text-sm" : "h-10 px-4 text-sm",
-                variante === "primario" && "bg-neutral-950 text-white hover:bg-neutral-800",
+                variante === "primario" && "bg-black text-white hover:bg-neutral-800",
+                variante === "marca" && "bg-marca text-black hover:bg-[#f0de0a]",
                 variante === "secundario" && "border border-neutral-200 bg-white text-neutral-900 shadow-xs hover:border-neutral-300 hover:bg-neutral-50",
                 variante === "fantasma" && "text-neutral-600 hover:bg-neutral-100 hover:text-neutral-950",
                 variante === "claro" && "bg-white text-neutral-950 hover:bg-neutral-200",
@@ -120,6 +121,11 @@ export function Botao({ variante = "primario", tamanho = "md", seta = false, cla
     )
 }
 
+/** Palavra em destaque como nas peças da marca: caixa preta com texto amarelo. */
+export function Marca({ children, className }: { children: ReactNode; className?: string }) {
+    return <span className={cx("box-decoration-clone bg-black px-[0.18em] text-marca", className)}>{children}</span>
+}
+
 /** Etiqueta arredondada (categoria, stack, tipo). */
 export function Etiqueta({ children, escuro = false, className }: { children: ReactNode; escuro?: boolean; className?: string }) {
     return (
@@ -135,25 +141,9 @@ export function Etiqueta({ children, escuro = false, className }: { children: Re
     )
 }
 
-/** Ponto + texto de status: em andamento (âmbar pulsando), concluído (verde), demais (cinza). */
-export function Status({ status, rotulo, escuro = false }: { status: string; rotulo: string; escuro?: boolean }) {
-    const tom = tomStatus(status)
-    return (
-        <span className={cx("inline-flex items-center gap-1.5 text-xs font-medium", escuro ? "text-neutral-300" : "text-neutral-600")}>
-            <span className="relative flex h-2 w-2">
-                {tom === "ativo" && <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-marca opacity-60 motion-reduce:hidden" />}
-                <span
-                    className={cx(
-                        "relative inline-flex h-2 w-2 rounded-full",
-                        tom === "ativo" && "bg-marca",
-                        tom === "concluido" && "bg-emerald-500",
-                        tom === "neutro" && "bg-neutral-300",
-                    )}
-                />
-            </span>
-            {rotulo}
-        </span>
-    )
+/** Texto de status (em andamento, concluído...). */
+export function Status({ rotulo, escuro = false }: { status?: string; rotulo: string; escuro?: boolean }) {
+    return <span className={cx("text-xs font-medium", escuro ? "text-neutral-300" : "text-neutral-600")}>{rotulo}</span>
 }
 
 /** Ícones simples em SVG (traço), sem dependências. */

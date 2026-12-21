@@ -2,7 +2,7 @@ import { RECURSOS } from "../lib/catalogo"
 import { atraso } from "../lib/estilo"
 import { CabecalhoSecao, Container, Etiqueta, Icone, Secao } from "./ui"
 
-/** Materiais abertos: minicursos, template de pesquisa e handbook. */
+/** Materiais abertos: minicursos e template de pesquisa. */
 export default function Formacao() {
     return (
         <Secao id="formacao">
@@ -12,10 +12,10 @@ export default function Formacao() {
                     rotulo="Formação"
                     titulo="Aprendemos em público."
                     complemento="Todo o material é aberto."
-                    descricao="Os minicursos que usamos no nivelamento de novos membros, o modelo de repositório das pesquisas e o manual de como o grupo trabalha."
+                    descricao="Os minicursos que usamos no nivelamento de novos membros e o modelo de repositório das pesquisas."
                 />
 
-                <ul className="mt-14 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-neutral-200 bg-neutral-200 sm:grid-cols-2 lg:grid-cols-4">
+                <ul className="mt-14 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-neutral-200 bg-neutral-200 sm:grid-cols-2 lg:grid-cols-3">
                     {RECURSOS.map((r, i) => (
                         <li key={r.id} data-revelar style={atraso(i * 80)} className="bg-white">
                             <a href={r.href} target="_blank" rel="noreferrer" className="group flex h-full flex-col gap-4 p-6 transition-colors hover:bg-neutral-50">

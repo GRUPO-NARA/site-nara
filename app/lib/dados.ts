@@ -19,8 +19,6 @@ export type Laboratorio = {
     sigla: string
     nome: string
     slogan?: string
-    laboratorio: string
-    instituicao: string
     curso: string
     cidade?: string
     fundacao?: number

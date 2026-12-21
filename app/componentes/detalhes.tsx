@@ -113,7 +113,6 @@ export default function Detalhes({ item, aoFechar }: { item: Trabalho | null; ao
                                     </div>
                                 )}
                                 <dl className="flex flex-col gap-5">
-                                    {item.vinculo && <Meta rotulo="Vínculo">{item.vinculo}</Meta>}
                                     {item.parceiro && <Meta rotulo="Parceiro">{item.parceiro}</Meta>}
                                     {item.financiamento && <Meta rotulo="Financiamento">{item.financiamento}</Meta>}
                                     {item.periodo && <Meta rotulo="Período analisado">{item.periodo}</Meta>}

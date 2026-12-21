@@ -2,21 +2,26 @@
 @plugin "tailwindcss-animate";
 
 /*
- * Sistema de design do NARA
+ * Sistema de design da NARA (manual de marca: "Apresentação NARA")
  *
- * - Base neutra (preto, branco e cinzas) e o âmbar do NARA só como destaque:
- *   pontos de status, sublinhados e pequenos detalhes. Nunca em blocos grandes.
- * - Títulos grandes, com tracking apertado; um trecho do título pode ficar em cinza
- *   (text-neutral-400) para criar hierarquia sem mudar de cor.
- * - Bordas finas (neutral-200), cantos rounded-xl/2xl, sombras quase invisíveis.
+ * - Paleta: branco #FFFFFF, preto #000000 (tinta #231F20) e amarelo #FAEA26.
+ *   O amarelo é cor de marca, não de texto: use-o como fundo (faixas, botões, destaques)
+ *   com texto preto, ou como texto/traço sobre fundo preto. Amarelo sobre branco não tem contraste.
+ * - Tipografia: Poppins (auxiliar, todo o texto) e uma fonte larga de exibição nos títulos
+ *   (--font-exibicao). O manual usa Mortend Bold, que é paga; enquanto não houver licença,
+ *   o site usa Krona One. Para trocar, veja app/layout.tsx.
+ * - Fundo quadriculado (.fundo-grade) e palavras destacadas em caixa preta com texto
+ *   amarelo (<Marca> em app/componentes/ui.tsx), como nas peças da marca.
  * - Componentes reutilizáveis ficam em app/componentes/ui.tsx.
  */
 @theme {
-  --color-marca: #ffa928;
-  --color-marca-escura: #c97a06;
-  --color-marca-clara: #fff4e0;
+  --color-marca: #faea26;
+  --color-marca-escura: #231f20;
+  --color-marca-clara: #fdf9c9;
+  --color-tinta: #231f20;
 
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-exibicao: var(--font-titulo), var(--font-poppins), ui-sans-serif, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
@@ -34,7 +39,20 @@ body {
   background: color-mix(in srgb, var(--color-marca) 35%, transparent);
 }
 
-/* Grade de pontos de fundo (hero e seções escuras) */
+/* Papel quadriculado da marca: linhas cheias a cada 64px e tracejadas no meio */
+.fundo-grade {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cpath d='M0 .5H64M.5 0V64' stroke='%23000' stroke-opacity='.08'/%3E%3Cpath d='M0 32.5H64M32.5 0V64' stroke='%23000' stroke-opacity='.07' stroke-dasharray='4 4'/%3E%3C/svg%3E");
+  background-size: 64px 64px;
+}
+
+.fundo-grade-escuro {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.07) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Grade de pontos de fundo */
 .fundo-pontos {
   background-image: radial-gradient(circle at 1px 1px, rgb(0 0 0 / 0.08) 1px, transparent 0);
   background-size: 22px 22px;

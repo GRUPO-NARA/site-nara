@@ -1,6 +1,6 @@
 'use client'
 
-import Image from 'next/image'
+import Logo from './logo'
 import { useEffect, useRef, useState } from 'react'
 import { Botao, Icone, cx } from './ui'
 
@@ -84,8 +84,9 @@ export default function Header({ github }: { github: string }) {
         >
             <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-6 px-5 sm:px-8">
                 <a href="#inicio" aria-label="NARA, voltar ao início" className="flex shrink-0 items-center gap-2.5 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-marca">
-                    <Image className="h-9 w-auto" src="/logo/logo.png" width={100} height={80} alt="" priority />
-                    <span className="hidden text-sm font-semibold tracking-tight text-neutral-950 sm:inline">NARA</span>
+                    <span className="flex h-9 items-center rounded-md bg-marca px-2.5">
+                        <Logo className="h-3.5 w-auto text-black" />
+                    </span>
                 </a>
 
                 <nav className="hidden items-center gap-0.5 md:flex" aria-label="Menu principal">
@@ -108,7 +109,7 @@ export default function Header({ github }: { github: string }) {
                 </nav>
 
                 <div className="hidden items-center gap-2 md:flex">
-                    <Botao href={github} variante="fantasma" tamanho="sm" aria-label="GitHub do NARA">
+                    <Botao href={github} variante="fantasma" tamanho="sm" aria-label="GitHub da NARA">
                         <Icone nome="github" />
                     </Botao>
                     <Botao href="#contato" tamanho="sm">Fale com a gente</Botao>
